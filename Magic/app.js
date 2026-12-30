@@ -1,0 +1,1 @@
+console.log('Monde Magique v4 app loaded');

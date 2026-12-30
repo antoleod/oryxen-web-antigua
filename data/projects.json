@@ -45,7 +45,7 @@
         "Game",
         "Words"
       ],
-      "url": "https://antoleod.github.io/LETRIQ/",
+      "url": "https://oryxen.cloud/LETRIQ/",
       "ariaLabel": "Play LETRIQ, word and memory puzzles",
       "group": "play",
       "shot": "assets/apps/letriq.webp"
@@ -61,7 +61,7 @@
         "Game",
         "Numbers"
       ],
-      "url": "https://antoleod.github.io/NumberSnipe/",
+      "url": "https://oryxen.cloud/NumberSnipe/",
       "ariaLabel": "Play NumberSnipe, the number hunt",
       "group": "play",
       "shot": "assets/apps/numbersnipe.webp"
@@ -77,7 +77,7 @@
         "Kids",
         "Game"
       ],
-      "url": "https://antoleod.github.io/casalu/",
+      "url": "https://oryxen.cloud/casalu/",
       "ariaLabel": "Play Casalu, the dolls’ house for children",
       "group": "play",
       "shot": "assets/apps/casalu.webp",
@@ -126,7 +126,7 @@
         "PDF",
         "Offline"
       ],
-      "url": "https://antoleod.github.io/Acrobat/",
+      "url": "https://oryxen.cloud/Acrobat/",
       "ariaLabel": "Open Oryxen PDF",
       "group": "tools",
       "shot": "assets/apps/pdf.webp"

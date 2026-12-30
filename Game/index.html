@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Casino Galactique Magique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* ---------- RESET SIMPLE ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #5c5cff 0, #050016 50%, #000 100%);
+      color: #f5f5ff;
+      padding: 20px;
+    }
+
+    /* ---------- CONTENEUR PRINCIPAL ---------- */
+    .app {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(145deg, rgba(20, 20, 50, 0.95), rgba(5, 0, 30, 0.98));
+      border-radius: 24px;
+      padding: 24px 20px 28px;
+      box-shadow:
+        0 0 25px rgba(120, 120, 255, 0.7),
+        0 0 80px rgba(160, 80, 255, 0.5);
+      border: 1px solid rgba(160, 160, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Étoiles en arrière-plan */
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.4) 1px, transparent 0),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.4) 1px, transparent 0),
+        radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.3) 1px, transparent 0),
+        radial-gradient(circle at 90% 70%, rgba(255, 255, 255, 0.3) 1px, transparent 0);
+      background-size: 120px 120px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- COLONNES ---------- */
+    .left-column,
+    .right-column {
+      position: relative;
+      z-index: 1;
+    }
+
+    .right-column {
+      border-radius: 18px;
+      padding: 14px 12px 16px;
+      background: radial-gradient(circle at top, rgba(80, 80, 160, 0.35), rgba(5, 5, 40, 0.96));
+      border: 1px solid rgba(150, 150, 255, 0.45);
+      box-shadow: 0 0 12px rgba(90, 90, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .title {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .title h1 {
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 8px rgba(180, 180, 255, 0.9),
+        0 0 18px rgba(255, 120, 255, 0.9);
+    }
+
+    .title small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* ---------- BARRE OPTIONS (SON + AIDE) ---------- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .sound-toggle input {
+      accent-color: #ffd966;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .help-text {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      text-align: right;
+    }
+
+    /* ---------- MENU PRINCIPAL ---------- */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .menu-btn {
+      flex: 1 1 120px;
+      max-width: 220px;
+      padding: 10px 12px;
+      background: radial-gradient(circle at top left, #ff9cf9, #5f4dff);
+      border: none;
+      border-radius: 999px;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow:
+        0 0 10px rgba(255, 180, 255, 0.8),
+        0 0 20px rgba(130, 160, 255, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s;
+      backdrop-filter: blur(4px);
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .menu-btn span.emoji {
+      font-size: 1.2rem;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 0 14px rgba(255, 210, 255, 0.95),
+        0 0 26px rgba(150, 180, 255, 0.85);
+      filter: brightness(1.08);
+    }
+
+    .menu-btn.active {
+      box-shadow:
+        0 0 16px rgba(255, 255, 255, 0.95),
+        0 0 40px rgba(170, 210, 255, 0.9);
+      filter: brightness(1.12);
+    }
+
+    /* ---------- ZONE DE JEU ---------- */
+    .game-area {
+      margin-top: 6px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .game-panel {
+      display: none;
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      background: radial-gradient(circle at top, rgba(120, 120, 255, 0.2), rgba(5, 5, 40, 0.96));
+      border: 1px solid rgba(160, 160, 255, 0.4);
+      box-shadow: 0 0 12px rgba(80, 80, 255, 0.5);
+      animation: fadeInPanel 0.3s ease;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .game-description {
+      font-size: 0.9rem;
+      opacity: 0.88;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- BOUTONS D'ACTION ---------- */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .primary-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #050014;
+      background: linear-gradient(135deg, #ffd966, #ff7ecd);
+      box-shadow:
+        0 0 10px rgba(255, 187, 120, 0.9),
+        0 0 22px rgba(255, 120, 220, 0.75);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 0 14px rgba(255, 210, 140, 1),
+        0 0 28px rgba(255, 150, 230, 0.9);
+      filter: brightness(1.05);
+    }
+
+    .secondary-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 200, 255, 0.55);
+      background: rgba(10, 10, 40, 0.8);
+      color: #f0f0ff;
+      font-size: 0.8rem;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(30, 30, 80, 0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 0 10px rgba(140, 140, 255, 0.7);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      opacity: 0.78;
+    }
+
+    /* ---------- FIGURES ---------- */
+    .figure-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      margin-top: 4px;
+    }
+
+    .figure-option {
+      flex: 1 1 70px;
+      min-width: 70px;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 200, 255, 0.5);
+      padding: 6px 4px;
+      background: rgba(15, 10, 50, 0.85);
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.2s ease;
+    }
+
+    .figure-option .emoji {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 3px;
+    }
+
+    .figure-option.selected {
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 12px rgba(255, 240, 200, 0.9);
+      background: radial-gradient(circle at top, rgba(255, 230, 200, 0.3), rgba(20, 10, 60, 0.98));
+      transform: translateY(-1px);
+    }
+
+    .figure-option.winner {
+      animation: winnerPulse 0.8s ease-in-out 0s 2;
+    }
+
+    @keyframes winnerPulse {
+      0% { box-shadow: 0 0 0 rgba(255, 255, 255, 0.0); transform: scale(1); }
+      50% { box-shadow: 0 0 18px rgba(255, 255, 255, 1); transform: scale(1.08); }
+      100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+    }
+
+    /* ---------- BOÎTE MAGIQUE ET RÉSULTAT ---------- */
+    .magic-section {
+      display: grid;
+      gap: 10px;
+    }
+
+    .magic-box-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .magic-box {
+      width: 120px;
+      height: 90px;
+      border-radius: 18px;
+      position: relative;
+      background: linear-gradient(145deg, #2b004a, #140028);
+      box-shadow:
+        0 0 10px rgba(255, 200, 255, 0.7),
+        0 0 26px rgba(100, 200, 255, 0.6);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe8ff;
+      font-size: 1.4rem;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .magic-box::before {
+      /* couvercle */
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 10%;
+      width: 80%;
+      height: 26px;
+      border-radius: 16px 16px 8px 8px;
+      background: linear-gradient(135deg, #ffb6ff, #ffd966);
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6);
+      transform-origin: bottom center;
+      transition: transform 0.5s ease;
+    }
+
+    .magic-box::after {
+      /* lumière interne */
+      content: "";
+      position: absolute;
+      inset: 18% 10%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .magic-box.animating {
+      animation: shakeBox 0.8s ease-in-out infinite;
+    }
+
+    .magic-box.open::before {
+      transform: rotateX(70deg);
+    }
+
+    .magic-box.open::after {
+      opacity: 1;
+    }
+
+    @keyframes shakeBox {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(2px, -2px) rotate(-1deg); }
+      50% { transform: translate(-2px, 2px) rotate(1deg); }
+      75% { transform: translate(1px, -1px) rotate(-0.5deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .magic-label {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .result-card {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(6, 6, 40, 0.95);
+      border: 1px solid rgba(190, 190, 255, 0.7);
+      box-shadow: 0 0 12px rgba(90, 90, 255, 0.7);
+      min-height: 56px;
+      display: grid;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .result-title {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .result-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 2px;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.9),
+        0 0 22px rgba(180, 180, 255, 0.9);
+    }
+
+    .result-extra {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .result-card.hidden {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .result-card.visible {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- PANNEAU HISTORIQUE / RÈGLES ---------- */
+    .side-title {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .history-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .history-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .history-list::-webkit-scrollbar-thumb {
+      background: rgba(170, 170, 255, 0.7);
+      border-radius: 4px;
+    }
+
+    .history-item {
+      padding: 6px 8px;
+      border-radius: 12px;
+      margin-bottom: 4px;
+      background: rgba(5, 5, 30, 0.9);
+      border: 1px solid rgba(120, 120, 220, 0.6);
+      font-size: 0.8rem;
+      display: grid;
+      gap: 2px;
+    }
+
+    .history-time {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .history-type {
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .history-main {
+      font-size: 0.9rem;
+    }
+
+    .history-detail {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .history-empty {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    .rules-block {
+      margin-top: 6px;
+      padding: 8px 8px 9px;
+      border-radius: 12px;
+      background: rgba(3, 3, 22, 0.95);
+      border: 1px dashed rgba(160, 160, 255, 0.7);
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+
+    .rules-block strong {
+      font-size: 0.8rem;
+    }
+
+    .rules-block ul {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      .app {
+        padding: 18px 14px 22px;
+      }
+      .title h1 {
+        font-size: 1.4rem;
+      }
+      .magic-box {
+        width: 100px;
+        height: 80px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- COLONNE GAUCHE : JEUX -->
+    <div class="left-column content-layer">
+      <header class="title">
+        <h1>Casino Galactique Magique</h1>
+        <small>Choisis un mode, ouvre la boîte magique… et laisse l'univers décider ✨</small>
+      </header>
+
+      <div class="top-bar">
+        <label class="sound-toggle">
+          <input type="checkbox" id="sound-toggle" checked />
+          Activer le son magique 🔊
+        </label>
+        <div class="help-text">
+          Astuce : demande d’abord aux joueurs de dire leur nombre ou leur figure à voix haute.
+        </div>
+      </div>
+
+      <!-- MENU PRINCIPAL -->
+      <nav class="menu">
+        <button class="menu-btn active" data-mode="dice">
+          <span class="emoji">🎲</span>
+          Dé 1–6
+        </button>
+        <button class="menu-btn" data-mode="number">
+          <span class="emoji">🔢</span>
+          Nombre 1–20
+        </button>
+        <button class="menu-btn" data-mode="figures">
+          <span class="emoji">✨</span>
+          Figures magiques
+        </button>
+      </nav>
+
+      <!-- ZONE DE JEUX -->
+      <section class="game-area">
+        <!-- PANEL DÉ 1–6 -->
+        <div class="game-panel active" id="panel-dice">
+          <h2 class="game-title">🎲 Dé galactique (1–6)</h2>
+          <p class="game-description">
+            Chaque joueur choisit un nombre entre <strong>1 et 6</strong>. Clique sur le bouton, la boîte magique lance le dé.
+          </p>
+          <div class="action-row">
+            <button class="primary-btn" id="btn-roll-dice">Lancer le dé</button>
+            <span class="hint">Idée : celui qui trouve le bon nombre gagne la manche 🚀</span>
+          </div>
+
+          <div class="magic-section">
+            <div class="magic-box-wrapper">
+              <div class="magic-box" id="magic-box">
+                🎁
+              </div>
+            </div>
+            <div class="magic-label">La boîte magique se prépare à révéler le résultat…</div>
+
+            <div class="result-card hidden" id="result-card">
+              <div class="result-title" id="result-title"></div>
+              <div class="result-value" id="result-value"></div>
+              <div class="result-extra" id="result-extra"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL NOMBRE 1–20 -->
+        <div class="game-panel" id="panel-number">
+          <h2 class="game-title">🔢 Nombre au hasard (1–20)</h2>
+          <p class="game-description">
+            Chaque joueur choisit un nombre entre <strong>1 et 20</strong>. La boîte magique en tirera un au hasard.
+          </p>
+          <div class="action-row">
+            <button class="primary-btn" id="btn-number-20">Générer un nombre</button>
+            <span class="hint">Pratique pour décider qui commence, qui gagne un bonus, etc.</span>
+          </div>
+        </div>
+
+        <!-- PANEL FIGURES -->
+        <div class="game-panel" id="panel-figures">
+          <h2 class="game-title">✨ Figures magiques</h2>
+          <p class="game-description">
+            Chaque joueur choisit une ou plusieurs figures. La boîte magique en tire une au hasard. Ceux qui ont choisi cette figure gagnent.
+          </p>
+
+          <div class="figure-grid" id="figure-grid">
+            <div class="figure-option" data-figure="cœur">
+              <span class="emoji">❤️</span>
+              Cœur
+            </div>
+            <div class="figure-option" data-figure="licorne">
+              <span class="emoji">🦄</span>
+              Licorne
+            </div>
+            <div class="figure-option" data-figure="étoile">
+              <span class="emoji">⭐</span>
+              Étoile
+            </div>
+            <div class="figure-option" data-figure="lune">
+              <span class="emoji">🌙</span>
+              Lune
+            </div>
+            <div class="figure-option" data-figure="arc-en-ciel">
+              <span class="emoji">🌈</span>
+              Arc-en-ciel
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-btn" id="btn-figure-random">
+              Révéler la figure gagnante
+            </button>
+            <button class="secondary-btn" id="btn-clear-selection">
+              Réinitialiser les choix
+            </button>
+            <span class="hint">Les enfants peuvent poser leur doigt sur la figure qu’ils choisissent.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLONNE DROITE : HISTORIQUE + RÈGLES -->
+    <aside class="right-column">
+      <div>
+        <h2 class="side-title">🪐 Historique des tirages</h2>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">Pas encore de tirages. Lance un dé, un nombre ou une figure pour commencer.</li>
+        </ul>
+        <button class="secondary-btn" id="btn-clear-history">
+          Effacer l’historique
+        </button>
+      </div>
+
+      <div class="rules-block">
+        <strong>Idées de règles simples :</strong>
+        <ul>
+          <li><strong>Mode Dé</strong> : chaque joueur annonce un nombre (1–6). Si la boîte sort ce nombre, il gagne 1 point.</li>
+          <li><strong>Mode Nombre 1–20</strong> : celui qui est le plus proche du résultat gagne la manche.</li>
+          <li><strong>Mode Figures</strong> : les joueurs choisissent une figure. Si la boîte sort cette figure, ils gagnent tous ensemble.</li>
+        </ul>
+        <p>
+          Vous pouvez inventer vos propres règles : points bonus, défis, gages rigolos… L’important est de s’amuser ensemble ✨
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // ---------- FONCTIONS UTILITAIRES ----------
+    function $(selector) {
+      return document.querySelector(selector);
+    }
+
+    function $all(selector) {
+      return document.querySelectorAll(selector);
+    }
+
+    // ---------- ÉTAT GLOBAL ----------
+    const menuButtons = $all(".menu-btn");
+    const panels = {
+      dice: $("#panel-dice"),
+      number: $("#panel-number"),
+      figures: $("#panel-figures")
+    };
+
+    const magicBox = $("#magic-box");
+    const resultCard = $("#result-card");
+    const resultTitle = $("#result-title");
+    const resultValue = $("#result-value");
+    const resultExtra = $("#result-extra");
+
+    const btnRollDice = $("#btn-roll-dice");
+    const btnNumber20 = $("#btn-number-20");
+    const btnFigureRandom = $("#btn-figure-random");
+    const btnClearSelection = $("#btn-clear-selection");
+    const figureGrid = $("#figure-grid");
+
+    const soundToggle = $("#sound-toggle");
+
+    const historyList = $("#history-list");
+    const btnClearHistory = $("#btn-clear-history");
+
+    let historyData = [];
+    let soundEnabled = true;
+
+    // ---------- GESTION DU SON ----------
+    soundToggle.addEventListener("change", () => {
+      soundEnabled = soundToggle.checked;
+    });
+
+    function playMagicSound() {
+      if (!soundEnabled) return;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        const ctx = new AudioContextClass();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "triangle";
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(440, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.2, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } catch (e) {
+        // En cas d’erreur audio, on ignore.
+      }
+    }
+
+    // ---------- CHANGEMENT DE MODE ----------
+    menuButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-mode");
+        const étaitActif = btn.classList.contains("active");
+
+        if (!étaitActif) {
+          // Premier clic : on active simplement le mode
+          setActiveMode(mode);
+        } else {
+          // Deuxième clic (et suivants) : on agit immédiatement
+          if (mode === "dice") {
+            lancerDé();
+          } else if (mode === "number") {
+            générerNombre20();
+          } else if (mode === "figures") {
+            tirerFigure();
+          }
+        }
+      });
+    });
+
+    function setActiveMode(mode) {
+      // Boutons du menu
+      menuButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+      });
+
+      // Panneaux
+      Object.keys(panels).forEach(key => {
+        panels[key].classList.toggle("active", key === mode);
+      });
+
+      // Réinitialisation visuelle
+      clearResult();
+      closeMagicBox();
+    }
+
+    // ---------- BOÎTE MAGIQUE ET RÉSULTAT ----------
+    function clearResult() {
+      resultCard.classList.remove("visible");
+      resultCard.classList.add("hidden");
+      resultTitle.textContent = "";
+      resultValue.textContent = "";
+      resultExtra.textContent = "";
+    }
+
+    function openMagicBox() {
+      magicBox.classList.add("open");
+      magicBox.textContent = "✨";
+    }
+
+    function closeMagicBox() {
+      magicBox.classList.remove("open", "animating");
+      magicBox.textContent = "🎁";
+    }
+
+    function startMagicAnimation(callback) {
+      clearResult();
+      magicBox.classList.remove("open");
+      magicBox.classList.add("animating");
+      magicBox.textContent = "🎁";
+
+      playMagicSound();
+
+      setTimeout(() => {
+        magicBox.classList.remove("animating");
+        openMagicBox();
+        if (typeof callback === "function") {
+          callback();
+        }
+      }, 1200);
+    }
+
+    function showResult(title, value, extraText) {
+      resultTitle.textContent = title || "";
+      resultValue.textContent = value || "";
+      resultExtra.textContent = extraText || "";
+      resultCard.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        resultCard.classList.add("visible");
+      });
+    }
+
+    // ---------- HISTORIQUE ----------
+    function addToHistory(type, main, detail) {
+      const now = new Date();
+      const time = now.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      historyData.unshift({
+        type,
+        main,
+        detail,
+        time
+      });
+
+      if (historyData.length > 10) {
+        historyData.pop();
+      }
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+
+      if (historyData.length === 0) {
+        const li = document.createElement("li");
+        li.className = "history-empty";
+        li.textContent = "Pas encore de tirages. Lance un dé, un nombre ou une figure pour commencer.";
+        historyList.appendChild(li);
+        return;
+      }
+
+      historyData.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "history-item";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "history-time";
+        timeSpan.textContent = item.time;
+
+        const typeSpan = document.createElement("span");
+        typeSpan.className = "history-type";
+        typeSpan.textContent = item.type;
+
+        const mainSpan = document.createElement("span");
+        mainSpan.className = "history-main";
+        mainSpan.textContent = item.main;
+
+        li.appendChild(timeSpan);
+        li.appendChild(typeSpan);
+        li.appendChild(mainSpan);
+
+        if (item.detail) {
+          const detailEl = document.createElement("small");
+          detailEl.className = "history-detail";
+          detailEl.textContent = item.detail;
+          li.appendChild(detailEl);
+        }
+
+        historyList.appendChild(li);
+      });
+    }
+
+    btnClearHistory.addEventListener("click", () => {
+      historyData = [];
+      renderHistory();
+    });
+
+    // ---------- LOGIQUE : DÉ 1–6 ----------
+    function lancerDé() {
+      startMagicAnimation(() => {
+        const roll = 1 + Math.floor(Math.random() * 6);
+        const diceEmojis = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+        const diceFace = diceEmojis[roll - 1] || "🎲";
+
+        const mainText = `${diceFace}  →  ${roll}`;
+        const extraText = "Si un joueur avait choisi ce nombre, il gagne la manche ! 🚀";
+
+        showResult(
+          "Résultat du dé galactique :",
+          mainText,
+          extraText
+        );
+
+        addToHistory("Mode Dé (1–6)", mainText, "Tirage de la boîte magique.");
+      });
+    }
+
+    btnRollDice.addEventListener("click", lancerDé);
+
+    // ---------- LOGIQUE : NOMBRE 1–20 ----------
+    function générerNombre20() {
+      startMagicAnimation(() => {
+        const num = 1 + Math.floor(Math.random() * 20);
+        const mainText = num.toString();
+        const extraText = "Tu peux l’utiliser pour décider qui commence, qui gagne un bonus ou toute autre règle.";
+
+        showResult(
+          "Nombre au hasard (1–20) :",
+          mainText,
+          extraText
+        );
+
+        addToHistory("Mode Nombre 1–20", `Nombre : ${mainText}`, "Tirage de la boîte magique.");
+      });
+    }
+
+    btnNumber20.addEventListener("click", générerNombre20);
+
+    // ---------- LOGIQUE : FIGURES ----------
+    figureGrid.addEventListener("click", (event) => {
+      const option = event.target.closest(".figure-option");
+      if (!option) return;
+      option.classList.toggle("selected");
+    });
+
+    function clearFigureWinnerState() {
+      $all(".figure-option").forEach(el => el.classList.remove("winner"));
+    }
+
+    btnClearSelection.addEventListener("click", () => {
+      $all(".figure-option").forEach(el => el.classList.remove("selected", "winner"));
+      clearResult();
+    });
+
+    function tirerFigure() {
+      const allFigures = Array.from($all(".figure-option"));
+      const selected = allFigures.filter(el => el.classList.contains("selected"));
+
+      clearFigureWinnerState();
+
+      const noSelection = selected.length === 0;
+
+      startMagicAnimation(() => {
+        const randomIndex = Math.floor(Math.random() * allFigures.length);
+        const winnerEl = allFigures[randomIndex];
+        const figureName = winnerEl.getAttribute("data-figure");
+        const emoji = winnerEl.querySelector(".emoji")?.textContent || "✨";
+
+        winnerEl.classList.add("winner");
+
+        let extra = `Figure gagnante : « ${figureName} ».`;
+        if (noSelection) {
+          extra += " Personne n’avait choisi de figure… vous pouvez recommencer et choisir avant de tirer 😄";
+        } else {
+          extra += " Tous les joueurs qui avaient choisi cette figure gagnent cette manche. 🌟";
+        }
+
+        const mainText = `${emoji}  ${figureName}`;
+
+        showResult(
+          "La boîte magique a choisi :",
+          mainText,
+          extra
+        );
+
+        addToHistory("Mode Figures magiques", mainText, extra);
+      });
+    }
+
+    btnFigureRandom.addEventListener("click", tirerFigure);
+
+    // ---------- INITIALISATION ----------
+    setActiveMode("dice");
+    renderHistory();
+  </script>
+</body>
+</html>

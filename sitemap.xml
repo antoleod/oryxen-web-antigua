@@ -78,4 +78,19 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://oryxen.cloud/recreo/</loc>
+  </url>
+  <url>
+    <loc>https://oryxen.cloud/LETRIQ/</loc>
+  </url>
+  <url>
+    <loc>https://oryxen.cloud/NumberSnipe/</loc>
+  </url>
+  <url>
+    <loc>https://oryxen.cloud/casalu/</loc>
+  </url>
+  <url>
+    <loc>https://oryxen.cloud/Acrobat/</loc>
+  </url>
 </urlset>

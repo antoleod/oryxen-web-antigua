@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="Appli de Léna — activités ludiques (lecture, maths, logique, arts) avec étoiles, pièces et effets magiques pour enfants."/>
+<title>Appli de Léna — Menu magique 🦄</title>
+<meta name="theme-color" content="#b06fff"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;900&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Estilos CSS del juego
+  Mejoras de la paleta de colores, tipografía, y animaciones.
+  Sección 'Memory Game' añadida.
+*/
+
+:root {
+  /* Paleta de colores más vibrante y pastel */
+  --bg: #fdf6e3;
+  --bg2: #fae6b8;
+  --card: rgba(255, 255, 255, .95);
+  --cardHi: rgba(255, 255, 255, .9);
+  --ink: #4a4a4a;
+  --muted: #8c8c8c;
+  --primary: #9466ff;
+  --primary-light: #b06fff;
+  --success: #66bb6a;
+  --warning: #ffb74d;
+  --danger: #ef5350;
+  --highlight: #ffee58;
+  /* Espaciado y tipografía */
+  --space-unit: 1rem;
+  --font-heading: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-size-base: 1rem;
+  --font-size-large: 1.5rem;
+  --font-size-xl: 2rem;
+  --font-size-xxl: 3rem;
+  /* Sombra y bordes */
+  --shadow-small: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 10px 15px rgba(0, 0, 0, 0.15);
+  --shadow-large: 0 20px 25px rgba(0, 0, 0, 0.2);
+  --border-radius-large: 1.5rem;
+  --border-radius-medium: 1rem;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-unit);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* Fondos de pantalla por nivel */
+.body-level-1 { background-color: #fce4ec; }
+.body-level-2 { background-color: #e3f2fd; }
+.body-level-3 { background-color: #e8f5e9; }
+.body-level-4 { background-color: #fff3e0; }
+.body-level-5 { background-color: #f3e5f5; }
+.body-level-6 { background-color: #e0f2f1; }
+.body-level-7 { background-color: #f1f8e9; }
+.body-level-8 { background-color: #e1f5fe; }
+.body-level-9 { background-color: #fffde7; }
+.body-level-10 { background-color: #efebe9; }
+.body-level-11 { background-color: #fce4ec; }
+.body-level-12 { background-color: #e3f2fd; }
+
+
+#stageTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  padding: var(--space-unit);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
+  color: var(--primary);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#stageTop .scores-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#stageTop span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: var(--shadow-small);
+}
+
+#stageTop span::before {
+  content: '⭐️';
+  font-size: 1.25em;
+}
+
+#stageTop span.coins::before {
+  content: '💰';
+}
+
+#stageTop span.level::before {
+  content: '🚀';
+}
+
+/* Estilos mejorados para los botones de temas */
+.topic-btn {
+  font-family: var(--font-heading);
+  padding: 1rem 1.5rem;
+  border-radius: 1.5rem;
+  border: none;
+  background: var(--bg2);
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-small);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-large);
+  animation: bounceIn 0.5s ease-out;
+}
+.topic-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-medium);
+  background: var(--primary-light);
+  color: white;
+}
+.topic-btn:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-small);
+}
+
+#btnBack {
+  background: var(--muted);
+  color: white;
+  margin-top: 1rem;
+  box-shadow: var(--shadow-small);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+#btnBack:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+#btnBack:active {
+  transform: scale(0.95);
+}
+
+#stageBottom {
+  width: 100%;
+  max-width: 800px;
+  background: var(--card);
+  border-radius: var(--border-radius-large);
+  padding: calc(var(--space-unit) * 2);
+  box-shadow: var(--shadow-large);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+  animation: fadeIn 1s ease-in-out;
+}
+
+#stageBottom::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--p1) 0%, transparent 70%);
+  opacity: 0.1;
+  animation: bg-pulse 10s infinite alternate;
+}
+
+@keyframes bg-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-unit);
+}
+
+.question-prompt {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--ink);
+  margin-bottom: var(--space-unit);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-unit);
+  width: 100%;
+}
+
+.option {
+  font-family: var(--font-body);
+  font-size: var(--font-size-large);
+  padding: var(--space-unit);
+  border-radius: var(--border-radius-medium);
+  background: var(--bg2);
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: var(--shadow-small);
+  text-align: center;
+  animation: bounceIn 0.5s ease-out;
+}
+
+.option:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-light);
+}
+.option:active {
+  transform: scale(0.95);
+}
+
+.option.selected {
+  transform: scale(1.05);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-medium);
+}
+
+.option.correct {
+  transform: scale(1.1);
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+  animation: pop 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+}
+
+.option.wrong {
+  transform: scale(0.95);
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+  animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.prompt {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
+  margin-top: var(--space-unit);
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  width: fit-content;
+  align-self: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.prompt.ok {
+  background-color: var(--success);
+  color: white;
+}
+
+.prompt.bad {
+  background-color: var(--danger);
+  color: white;
+}
+
+#stageBtns {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-unit);
+  margin-top: calc(var(--space-unit) * 2);
+  width: 100%;
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
+  padding: 0.75rem 2rem;
+  border-radius: var(--border-radius-medium);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-small);
+  transition: all 0.2s ease-in-out;
+  flex-grow: 1;
+  max-width: 200px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+.btn:active {
+  transform: scale(0.95);
+}
+
+#btnPrev {
+  background: var(--muted);
+  color: white;
+}
+
+#btnSkip {
+  background: var(--primary-light);
+  color: white;
+}
+
+/* Animaciones y efectos */
+.fx-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+.fx-pop { animation: pop 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55) both; }
+.fx-glow { animation: glow 1.5s infinite alternate; }
+.fx-pop-out { animation: pop-out 0.5s forwards; }
+.fx-bounce-menu { animation: bounceIn 0.5s ease-out; }
+
+/* NUEVAS ANIMACIONES */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounceInDown {
+  from,
+  60%,
+  75%,
+  90%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -3000px, 0) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 25px, 0) scale(1);
+  }
+  75% {
+    transform: translate3d(0, -10px, 0);
+  }
+  90% {
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-pulse { animation: pulse 2s infinite ease-in-out; }
+.fx-bounce-in-down { animation: bounceInDown 1s both; }
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop-out {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px var(--success); }
+  to { box-shadow: 0 0 20px var(--success), 0 0 30px var(--success); }
+}
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes bounceIn {
+  0%, 20%, 40%, 60%, 80%, 100% {
+    transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+  }
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  40% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+  80% {
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+/* Media queries */
+@media (max-width: 768px) {
+  #stageBottom { padding: var(--space-unit); }
+  .btn { padding: 0.75rem 1.5rem; font-size: 1rem; }
+  .question-prompt { font-size: 1.5rem; }
+  .options-grid { grid-template-columns: 1fr; }
+}
+
+/* Estilos para "Les maisons des nombres" */
+.number-house-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg2);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-medium);
+  width: 100%;
+}
+.rooftop {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xxl);
+  background: var(--primary-light);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: var(--shadow-small);
+}
+.windows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem;
+}
+.window-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+.window-number, .window-input {
+  font-family: var(--font-body);
+  font-size: var(--font-size-large);
+  background: white;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-small);
+  min-width: 60px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+.window-number {
+  background: var(--p2);
+  color: var(--ink);
+}
+.window-input {
+  background: var(--p3);
+  border: 2px solid var(--p1);
+  outline: none;
+  transition: all 0.2s;
+}
+.window-input:focus {
+  border-color: var(--primary-light);
+  transform: scale(1.05);
+}
+.window-input.correct {
+  border-color: var(--success);
+  background: #e6ffec;
+}
+.window-input.incorrect {
+  border-color: var(--danger);
+  background: #ffe6e6;
+}
+.plus-sign, .equal-sign {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  color: var(--muted);
+}
+.submit-btn {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
+  padding: 0.75rem 2rem;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-small);
+  background: var(--primary);
+  color: white;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+/* Estilos para "Les Couleurs" */
+.color-option-button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-small);
+  transition: all 0.2s ease-in-out;
+  flex-grow: 1;
+  max-width: 200px;
+  font-size: var(--font-size-large);
+  font-family: var(--font-body);
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+.color-option-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+/* Specific color classes */
+.color-blue { background-color: #42a5f5; }
+.color-yellow { background-color: #ffee58; color: var(--ink); }
+.color-red { background-color: #ef5350; }
+.color-green { background-color: #66bb6a; }
+.color-orange { background-color: #ff9800; }
+.color-purple { background-color: #ab47bc; }
+.color-white { background-color: white; color: var(--ink); }
+.color-black { background-color: black; }
+.color-pink { background-color: #ec407a; }
+.color-light-blue { background-color: #29b6f6; }
+.color-light-green { background-color: #9ccc65; }
+
+/* Estilos para "Contes Magiques" */
+.story-container {
+  text-align: left;
+  position: relative;
+}
+.story-container h2 {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  text-align: center;
+}
+.story-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+.sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+  position: absolute;
+  font-size: 2rem;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Estilos para "Mémoire Magique" */
+.memory-grid {
+    display: grid;
+    /* Aquí se define la estructura de columnas.
+       'repeat(4, 1fr)' crea 4 columnas de igual ancho.
+       Esto se ajustará dinámicamente según el nivel del juego. */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px; /* Espacio entre las cartas */
+    width: 100%;
+    max-width: 500px; /* Ancho máximo del contenedor del grid */
+    margin: 0 auto; /* Centra el grid en la página */
+}
+.memory-card {
+    background-color: var(--primary); /* Color de fondo inicial */
+    border-radius: 10px; /* Bordes redondeados */
+    height: 100px; /* Altura fija de la carta */
+    display: grid; /* Utiliza grid para centrar el contenido */
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center; /* Centra el contenido verticalmente */
+    font-size: 2rem; /* Tamaño de la fuente (si hay contenido visible) */
+    cursor: pointer; /* Cambia el cursor a una mano al pasar sobre la carta */
+    transform: rotateY(180deg); /* Carta inicialmente volteada (oculta) */
+    transition: transform 0.6s; /* Transición suave para el volteo */
+    box-shadow: var(--shadow-small); /* Sombra sutil */
+}
+
+/* Estilos para cartas que han coincidido */
+.memory-card.matched {
+    cursor: default; /* Cursor normal para cartas que ya coincidieron */
+    background-color: var(--success); /* Color de fondo indicando coincidencia */
+    transition: background-color 0.5s; /* Transición suave del color */
+    pointer-events: none; /* Deshabilita interacciones sobre cartas coincididas */
+}
+.memory-card.flipped {
+    transform: rotateY(0deg);
+    background-color: var(--card);
+}
+/* Estilos para cartas deshabilitadas (durante comparaciones o si ya coincidieron) */
+.memory-card.disabled {
+    pointer-events: none; /* Deshabilita cualquier interacción */
+}
+/* Estilos para el juego de ordenar */
+.sorting-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.sorting-list {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+  border: 2px dashed var(--primary);
+  border-radius: 1rem;
+  min-height: 100px;
+}
+.sortable-item {
+  font-family: var(--font-body);
+  font-size: var(--font-size-large);
+  padding: 0.5rem 1rem;
+  background: var(--card);
+  border-radius: 0.5rem;
+  cursor: grab;
+  box-shadow: var(--shadow-small);
+  transition: transform 0.2s ease-in-out;
+}
+.sortable-item:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+  box-shadow: var(--shadow-medium);
+}
+.sort-input {
+  width: 80px;
+  text-align: center;
+  font-size: var(--font-size-large);
+  border-radius: 0.5rem;
+  border: 1px solid var(--muted);
+  padding: 0.5rem;
+}
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 1rem auto;
+}
+.image-container img {
+    max-width: 100%;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-medium);
+}
+.word-with-blank {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xxl);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+.blank {
+    display: inline-block;
+    width: 30px;
+    height: 35px;
+    border-bottom: 3px solid var(--ink);
+    margin: 0 5px;
+}
+.sequence-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: var(--font-size-xl);
+}
+.sequence-item {
+    font-size: var(--font-size-xl);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    background: var(--bg2);
+    box-shadow: var(--shadow-small);
+    border: 2px solid transparent;
+}
+.sequence-item.selected {
+    border-color: var(--primary-light);
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body class="body-level-1">
+  <div id="stageTop">
+    <div class="scores-container">
+      <span id="scoreStars">0</span>
+      <span id="scoreCoins" class="coins">0</span>
+      <span id="level" class="level">Niveau 1</span>
+    </div>
+    <button id="btnBack" class="btn">Retourner</button>
+  </div>
+
+  <div id="stageBottom">
+    <div id="content">
+    </div>
+    
+    <div id="stageBtns">
+      <button id="btnPrev" class="btn" aria-label="Précédent">Précédent</button>
+      <button id="btnSkip" class="btn" aria-label="Passer">Passer</button>
+    </div>
+  </div>
+
+  <audio id="audioCorrect" src="https://assets.mixkit.co/sfx/download/mixkit-game-bling-2041.wav"></audio>
+  <audio id="audioWrong" src="https://assets.mixkit.co/sfx/download/mixkit-wrong-answer-2051.wav"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-confetti@2.12.0/tsparticles.confetti.bundle.min.js"></script>
+  <script>
+    // Configuración global del juego
+    const LEVELS_PER_TOPIC = 10;
+    const QUESTIONS_PER_LEVEL = 5;
+    const HOUSE_PAIRS_PER_LEVEL = 10;
+    const MEMORY_GAME_LEVELS = [
+      { level: 1, pairs: 2, grid: '2x2' },
+      { level: 2, pairs: 4, grid: '2x4' },
+      { level: 3, pairs: 6, grid: '3x4' },
+      { level: 4, pairs: 8, grid: '4x4' },
+      { level: 5, pairs: 10, grid: '4x5' },
+      { level: 6, pairs: 12, grid: '4x6' },
+      { level: 7, pairs: 14, grid: '4x7' },
+      { level: 8, pairs: 16, grid: '4x8' },
+      { level: 9, pairs: 18, grid: '5x8' },
+      { level: 10, pairs: 20, grid: '5x8' }
+    ];
+    
+    // Emojis y recursos
+    const emoji = {
+        blue: '🔵', yellow: '🟡', red: '🔴', green: '🟢', orange: '🟠', purple: '🟣',
+        car: '🚗', bus: '🚌', plane: '✈️', rocket: '🚀', star: '⭐', coin: '💰', sparkle: '✨',
+        bear: '🐻', rabbit: '🐰', dog: '🐶', cat: '🐱', fish: '🐠', frog: '🐸', bird: '🐦', panda: '🐼',
+        sort: '🗂️', riddle: '🤔', vowel: '🅰️', shape: '🔷', sequence: '➡️'
+    };
+    
+    // Contenido del juego
+    const positiveMessages = ['🦄 Bravo !', '✨ Super !', '🌈 Génial !', '🌟 Parfait !'];
+    const magicStories = [
+    
+  {
+    "title": "Le Voyage de Léna l'Étoile ⭐️",
+    "image": "https://photos.app.goo.gl/fkh9KiXZNouPpshj7",
+    "text": [
+      "Léna 👧 était une petite étoile ⭐️ brillante ✨ comme un diamant 💎.",
+      "Elle vivait 🏡 sur une montagne ⛰️ magique ✨ avec sa petite sœur Yaya 👧.",
+      "Un jour ☀️, Léna ⭐️ décida 🗺️ de faire un grand voyage 🚀 pour trouver 🔍 le plus beau arc-en-ciel 🌈.",
+      "Yaya 👧, très curieuse 👀, la rejoignit 🤝.",
+      "Elles sautèrent 🤸 de nuage ☁️ en nuage ☁️. C'était un jeu 🎲 très amusant 😄 !",
+      "Finalement 🎉, elles trouvèrent 🔎 un arc-en-ciel 🌈 géant 🏞️. Mission accomplie 🏆 !",
+      "Léna ⭐️ et Yaya 👧 avaient fait un voyage 🚀 inoubliable 💖."
+    ],
+    "quiz": [
+      { "question": "Qui est Léna 👧 ?", "options": ["Une princesse 👑", "Une étoile ⭐️", "Un animal 🐾"], "correct": 1 },
+      { "question": "Où vivait Léna ⭐️ ?", "options": ["Dans une forêt 🌳", "Sur une montagne magique ⛰️✨", "Dans un château 🏰"], "correct": 1 },
+      { "question": "Qu'ont-elles trouvé 🔍 ?", "options": ["Une fleur 🌸", "Un trésor 💰", "Un arc-en-ciel 🌈"], "correct": 2 }
+    ]
+  },
+  {
+    "title": "Le Lion au Grand Coeur 🦁💖",
+    "image": "https://via.placeholder.com/600x400.png?text=Le+lion+au+grand+coeur",
+    "text": [
+      "Dans la savane 🌍 vivait un lion 🦁 nommé Léo.",
+      "Il n'était pas le plus fort 💪, mais il était le plus courageux 💖 et le plus gentil 🤗.",
+      "Léna 👧 et Yaya 👧 étaient ses meilleures amies 👭.",
+      "Un jour ☀️, une petite antilope 🦌 se retrouva coincée 😨 dans un marécage 🪵.",
+      "Léna 👧 et Yaya 👧 étaient inquiètes 😟.",
+      "Léo 🦁, sans hésiter ⚡, sauta 🤾 dans la boue 🌿 pour la sauver 🙌.",
+      "Les autres animaux 🐒🦓🐘 applaudirent 👏.",
+      "Léo 🦁 avait montré que le courage 💖 ne se mesure pas à la force 💪, mais à la gentillesse 🤗.",
+      "Léna 👧 et Yaya 👧 étaient si fières 🌟 de leur ami 🦁."
+    ],
+    "quiz": [
+      { "question": "Comment s'appelle le lion 🦁 ?", "options": ["Léo 🦁", "Max 🐯", "Simba 🐾"], "correct": 0 },
+      { "question": "Qu'est-ce qui le rendait courageux 💖 ?", "options": ["Sa force 💪", "Sa gentillesse 🤗", "Sa vitesse 🏃‍♂️"], "correct": 1 },
+      { "question": "Quel animal 🐾 Léo 🦁 a-t-il sauvé 🙌 ?", "options": ["Un zèbre 🦓", "Une antilope 🦌", "Une girafe 🦒"], "correct": 1 }
+    ]
+  },
+  {
+    "title": "Le Petit Nuage Heureux ☁️😊",
+    "image": "https://via.placeholder.com/600x400.png?text=Le+petit+nuage+heureux",
+    "text": [
+      "C'était une journée 🌧️ triste 😢.",
+      "Le soleil ☀️ était caché derrière de gros nuages ☁️ gris.",
+      "Léna 👧 et Yaya 👧 cherchaient des couleurs 🌈.",
+      "Mais parmi eux, il y avait un petit nuage ☁️ blanc ⚪ et joyeux 😃 nommé Fluffy ☁️.",
+      "Fluffy ☁️ voulait rendre les enfants 👧👦 heureux 😄.",
+      "Il vit une petite fille 👧 qui pleurait 😢 car elle n'avait pas de parapluie ☔.",
+      "Fluffy ☁️ décida de se transformer ✨ en un arc-en-ciel 🌈.",
+      "Il s'étira ➡️ et changea 🔄 de couleurs 🌈, illuminant 💡 le ciel ☀️.",
+      "Léna 👧 et Yaya 👧 étaient émerveillées 😍 !",
+      "La petite fille 👧 leva les yeux 👀, sourit 😄 et se mit à rire 😂.",
+      "Fluffy ☁️ était si fier 🌟.",
+      "Il avait compris que partager 🤝 sa joie 😄 était la plus belle 🌹 des choses.",
+      "Léna 👧 et Yaya 👧 l'avaient aidé en partageant leur bonheur 💖."
+    ],
+    "quiz": [
+      { "question": "Comment s'appelle le petit nuage ☁️ ?", "options": ["Fluffy ☁️", "Coco 🐻", "Grisou 🌫️"], "correct": 0 },
+      { "question": "En quoi s'est-il transformé ✨ ?", "options": ["Un éclair ⚡", "Un arc-en-ciel 🌈", "De la pluie 🌧️"], "correct": 1 },
+      { "question": "Quelle leçon a-t-il apprise 📖 ?", "options": ["Être triste 😢", "Partager sa joie 😄", "Rester immobile 🪨"], "correct": 1 }
+    ]
+  },
+  {
+    "title": "Le Chêne et la Fée 🌳🧚",
+    "image": "https://via.placeholder.com/600x400.png?text=Le+chene+et+la+fee",
+    "text": [
+      "Dans une forêt 🌳 ancienne vivait un vieux chêne 🌳 sage 📚.",
+      "Léna 👧, la jeune fée 🧚, voulait devenir la gardienne 🛡️ de la forêt 🌳.",
+      "Yaya 👧, sa petite sœur 👧, voulait l'aider 🤝.",
+      "Le chêne 🌳 leur enseigna 📖 les secrets 🔑 de la nature 🌿, un par un 1️⃣.",
+      "Chaque jour 📅, Léna 👧 et Yaya 👧 étudiaient 📚 les plantes 🌱, les rivières 🌊 et les animaux 🐿️.",
+      "C'était difficile 😣 et long ⏳.",
+      "Parfois, elles voulaient abandonner 😔.",
+      "Mais le chêne 🌳 leur dit 💬: 'La connaissance 📚 ne se cueille pas 🚫🌸, elle se cultive 🌱.'",
+      "Soyez patientes ⏳.",
+      "Des années plus tard ⌛, Léna 👧 devint la fée 🧚 la plus sage 📖 de la forêt 🌳.",
+      "Elle avait compris que l'étude 📚 et la patience ⏳ étaient les clés 🔑 pour atteindre ses rêves 🌟.",
+      "Yaya 👧 était sa meilleure alliée 🤝.",
+      "Leur amour 💖 pour la forêt 🌳 était leur plus grande force 💪."
+    ],
+    "quiz": [
+      { "question": "Qui est Léna 👧 ?", "options": ["Un chêne 🌳", "Une fée 🧚", "Une princesse 👑"], "correct": 1 },
+      { "question": "Qui leur a enseigné 📖 les secrets de la nature 🌿 ?", "options": ["Le vieux chêne 🌳", "Un oiseau 🐦", "Le vent 🌬️"], "correct": 0 },
+      { "question": "Quelle a été leur plus grande leçon 📖 ?", "options": ["La force 💪 et la rapidité 🏃", "La connaissance 📚 et la patience ⏳", "La magie ✨ et la colère 😡"], "correct": 1 }
+    ]
+  },
+  {
+    "title": "Le Lapin Volant 🐇🚀",
+    "image": "https://via.placeholder.com/600x400.png?text=Le+lapin+volant",
+    "text": [
+      "Léo le lapin 🐰 rêvait de voler 🚀.",
+      "Tous les autres animaux de la forêt 🌳 se moquaient de lui 😔, car les lapins ne volent pas 🚫.",
+      "Léna 👧 et Yaya 👧 croyaient en lui 💖.",
+      "Elles l'aidèrent à construire une machine ⚙️ volante avec des feuilles 🍃 et des branches 🌳.",
+      "Un jour ☀️, Léo 🐰 sauta du haut d'une colline ⛰️.",
+      "Il tomba un peu au début 📉, mais ensuite, sa machine ⚙️ s'éleva 📈 dans les airs ✨.",
+      "Les autres animaux 🐿️🦊🐻 étaient stupéfaits 😮 !",
+      "Léo 🐰 n'avait pas les ailes 🦅 d'un oiseau 🐦, mais il avait le courage 💖 de croire en lui 🌟.",
+      "Léna 👧 et Yaya 👧 étaient si heureuses 😄 pour leur ami 🐇.",
+      "Elles avaient appris que la persévérance 🧗 et le soutien 🤝 peuvent faire des miracles ✨."
+    ],
+    "quiz": [
+      { "question": "Que voulait Léo le lapin 🐰 ?", "options": ["Courir vite 🏃", "Sauter haut 🤸", "Voler 🚀"], "correct": 2 },
+      { "question": "Qui a aidé Léo 🐰 à construire sa machine ⚙️ ?", "options": ["Un ours 🐻", "Léna 👧 et Yaya 👧", "Un oiseau 🐦"], "correct": 1 },
+      { "question": "Quelle est la morale de cette histoire 📖 ?", "options": ["Il faut être le plus fort 💪", "Il faut écouter les autres 👂", "Croire en soi et persévérer 🌟"], "correct": 2 }
+    ]
+  },
+  {
+    "title": "Le Trésor de la Rivière Brillante 💎🌊",
+    "image": "https://via.placeholder.com/600x400.png?text=Le+tresor+de+la+riviere",
+    "text": [
+      "Au fin fond d'une forêt mystérieuse 🌳, se cachait la Rivière Brillante ✨.",
+      "Léna 👧 et Yaya 👧 décidèrent 🗺️ d'y chercher un trésor 💰 caché.",
+      "Elles trouvèrent une carte 🗺️ qui montrait un chemin 🛤️ rempli d'énigmes 🧠 et de défis 🧗.",
+      "Le premier défi 🧗 était de sauter par-dessus des rochers 🪨.",
+      "Le deuxième était de traverser une cascade 🏞️ sans se mouiller 💦.",
+      "Chaque fois qu'elles résolvaient une énigme 🧠, un indice 🔑 apparaissait.",
+      "Finalement 🎉, elles arrivèrent à la fin de la carte 🗺️.",
+      "Le trésor 💰 n'était pas de l'or 🥇 ou des diamants 💎.",
+      "C'était une graine ✨ magique 🪄 qui, une fois plantée 🌱, faisait pousser un arbre 🌳 qui donnait des fruits 🍎 qui rendaient les gens heureux 😄.",
+      "Léna 👧 et Yaya 👧 avaient compris que le vrai trésor 💎 était de partager 🤝 le bonheur 😊 et la joie 😄.",
+      "Elles avaient accompli un voyage 🚀 inoubliable 💖."
+    ],
+    "quiz": [
+      { "question": "Quel trésor 💰 cherchaient Léna 👧 et Yaya 👧 ?", "options": ["Une graine magique ✨", "De l'or 🥇", "Des diamants 💎"], "correct": 0 },
+      { "question": "Qu'est-ce qui les aidait à trouver le chemin 🛤️ ?", "options": ["Des énigmes 🧠", "Des animaux 🐒", "Des oiseaux 🐦"], "correct": 0 },
+      { "question": "Où se trouvait la graine magique ✨ ?", "options": ["Au fond de la mer 🌊", "Dans un coffre 📦", "Au bout du chemin 🛤️"], "correct": 2 }
+    ]
+  }
+    ];
+
+    const colorMap = {
+        '🟢 Vert': 'green', '🟠 Orange': 'orange', '🟣 Violet': 'purple',
+        '🔵 Bleu': 'blue', '🟡 Jaune': 'yellow', '🔴 Rouge': 'red',
+        '⚫ Noir': 'black', '⚪ Blanc': 'white', '💗 Rose': 'pink',
+        '💧 Bleu Clair': 'light-blue', '🍃 Vert Clair': 'light-green',
+        '⚪ Blanc + 🔴 Rouge': 'pink', '🔵 Bleu + 🟡 Jaune': 'green', '🔴 Rouge + 🟡 Jaune': 'orange', '🔵 Bleu + 🔴 Rouge': 'purple',
+    };
+    
+    // Contenido para el juego de adivinanzas
+    const riddles = [
+        {
+            riddle: "Je suis un animal qui vit dans la mer, mais je ne suis pas un poisson. J'ai huit bras. Qui suis-je?",
+            options: ["Une baleine", "Un requin", "Une pieuvre", "Un crabe"],
+            correct: 2,
+            reward: { stars: 15, coins: 10 }
+        },
+        {
+            riddle: "Je suis grand et vert, et je n'ai pas de bras. Je peux te donner des fruits ou de l'ombre. Qui suis-je?",
+            options: ["Une fleur", "Un arbre", "Un champignon", "Une carotte"],
+            correct: 1,
+            reward: { stars: 15, coins: 10 }
+        },
+        {
+            riddle: "J'ai des rayures noires et blanches, mais je ne suis pas un tigre. Je vis dans la savane africaine. Qui suis-je?",
+            options: ["Un zèbre", "Un guépard", "Une girafe", "Un ours"],
+            correct: 0,
+            reward: { stars: 15, coins: 10 }
+        },
+        {
+            riddle: "Je suis une petite chose qui peut voler sans ailes. Quand tu me donnes de l'air, je monte et je danse. Qui suis-je?",
+            options: ["Une balle", "Un cerf-volant", "Une fusée", "Un oiseau"],
+            correct: 1,
+            reward: { stars: 15, coins: 10 }
+        },
+        {
+            riddle: "Je suis une lumière 💡 qui brille la nuit 🌙. Je te guide quand il fait noir 🌑. Qui suis-je?",
+            options: ["Une voiture 🚗", "Une étoile ✨", "Une bougie 🕯️"],
+            correct: 1,
+            reward: { stars: 20, coins: 15 }
+        },
+        {
+            riddle: "Je suis doux et blanc ☁️. Je vole dans le ciel ☁️. On me voit avant qu'il pleuve 🌧️. Qui suis-je?",
+            options: ["Un oiseau 🐦", "Un nuage ☁️", "Une feuille 🍂"],
+            correct: 1,
+            reward: { stars: 20, coins: 15 }
+        },
+        {
+            riddle: "Je suis le roi 👑 de la jungle 🌳. J'ai une grande crinière. Qui suis-je?",
+            options: ["Un lion 🦁", "Un tigre 🐯", "Un ours 🐻"],
+            correct: 0,
+            reward: { stars: 20, coins: 15 }
+        },
+        {
+            riddle: "J'ai des dents 🦷 mais je ne peux pas manger. Je peux te donner de la couleur 🎨. Qui suis-je?",
+            options: ["Un peigne 💇", "Une fourchette 🍴", "Un crayon ✏️"],
+            correct: 2,
+            reward: { stars: 25, coins: 20 }
+        },
+        {
+            riddle: "Je suis une bête 👹 qui a une corne 🦄 sur le nez 👃. Qui suis-je?",
+            options: ["Une girafe 🦒", "Un rhinocéros 🦏", "Un âne 🐴"],
+            correct: 1,
+            reward: { stars: 25, coins: 20 }
+        },
+        {
+            riddle: "Je n'ai pas de jambes 🚶 mais je peux voyager 🗺️ partout dans le monde. J'ai des villes 🏙️, des rivières 🌊 et des montagnes ⛰️. Qui suis-je?",
+            options: ["Une voiture 🚗", "Un avion ✈️", "Une carte 🗺️"],
+            correct: 2,
+            reward: { stars: 30, coins: 25 }
+        }
+    ];
+
+    // Nuevo contenido para los nuevos juegos
+    const words = [
+        { word: 'chat', image: 'https://cdn-icons-png.flaticon.com/512/3602/3602145.png', hint: 'Un animal qui aime les siestes.' },
+        { word: 'soleil', image: 'https://cdn-icons-png.flaticon.com/512/869/869869.png', hint: 'Brille dans le ciel le jour.' },
+        { word: 'pomme', image: 'https://cdn-icons-png.flaticon.com/512/9187/9187979.png', hint: 'Un fruit rouge ou vert.' },
+        { word: 'maison', image: 'https://cdn-icons-png.flaticon.com/512/103/103983.png', hint: 'Où on habite.' },
+        { word: 'livre', image: 'https://cdn-icons-png.flaticon.com/512/29/29291.png', hint: 'On lit des histoires dedans.' },
+        { word: 'fleur', image: 'https://cdn-icons-png.flaticon.com/512/1020/1020478.png', hint: 'On en trouve dans les jardins.' },
+        { word: 'nuage', image: 'https://cdn-icons-png.flaticon.com/512/1271/1271106.png', hint: 'Il flotte dans le ciel.' },
+        { word: 'chien', image: 'https://cdn-icons-png.flaticon.com/512/181/181545.png', hint: 'Le meilleur ami de l\'homme.' },
+        { word: 'étoile', image: 'https://cdn-icons-png.flaticon.com/512/5752/5752496.png', hint: 'Brille dans l\'espace.' },
+        { word: 'table', image: 'https://cdn-icons-png.flaticon.com/512/1055/1055535.png', hint: 'On y pose son assiette.' }
+    ];
+    
+    const sequences = [
+        { items: ['1', '2', '3', '4', '?'], options: ['5', '6', '8'], correct: '5' },
+        { items: ['🔴', '🔵', '🔴', '🔵', '?'], options: ['🔴', '🟢', '🟡'], correct: '🔴' },
+        { items: ['A', 'B', 'C', '?'], options: ['E', 'D', 'F'], correct: 'D' },
+        { items: ['⭐', '⭐', '🚀', '⭐', '⭐', '?'], options: ['⭐', '🚀', '✨'], correct: '🚀' },
+        { items: ['Un', 'Deux', 'Trois', '?'], options: ['Cinq', 'Quatre', 'Six'], correct: 'Quatre' },
+        { items: ['Maison', 'M', 'Ma', '?'], options: ['Main', 'Mais', 'Mai'], correct: 'Mai' },
+        { items: ['Lundi', 'Mardi', 'Mercredi', '?'], options: ['Jeudi', 'Vendredi', 'Samedi'], correct: 'Jeudi' },
+        { items: ['Janvier', 'Février', 'Mars', '?'], options: ['Mai', 'Avril', 'Juin'], correct: 'Avril' },
+        { items: ['0', '10', '20', '?'], options: ['30', '40', '50'], correct: '30' },
+        { items: ['Abeille', 'Baleine', 'Canard', '?'], options: ['Chameau', 'Chat', 'Cheval'], correct: 'Chameau' }
+    ];
+
+    // Elementos del DOM
+    const content = document.getElementById('content');
+    const btnBack = document.getElementById('btnBack');
+    const scoreStars = document.getElementById('scoreStars');
+    const scoreCoins = document.getElementById('scoreCoins');
+    const levelDisplay = document.getElementById('level');
+    const audioCorrect = document.getElementById('audioCorrect');
+    const audioWrong = document.getElementById('audioWrong');
+    
+    let currentTopic = '';
+    let currentLevel = 1;
+    let currentQuestionIndex = 0;
+    let userScore = { stars: 0, coins: 0 };
+    let answeredQuestions = {};
+    let storyQuiz = [];
+    
+    // Base de datos de preguntas generadas dinámicamente
+    const allQuestions = {
+        additions: [], soustractions: [], multiplications: [], colors: [], stories: [], riddles: [], sorting: [], letters: [], shapes: [], vowels: [], sequences: []
+    };
+    
+    /* === Funciones Auxiliares === */
+    function speakText(text) {
+        if (window.speechSynthesis) {
+            const synth = window.speechSynthesis;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            synth.speak(utterance);
+        }
+    }
+    
+    function playSound(type) {
+        if (type === 'correct') {
+            audioCorrect.currentTime = 0;
+            audioCorrect.play();
+        } else if (type === 'wrong') {
+            audioWrong.currentTime = 0;
+            audioWrong.play();
+        }
+    }
+
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+    
+    function updateUI() {
+        scoreStars.textContent = userScore.stars;
+        scoreCoins.textContent = userScore.coins;
+        levelDisplay.textContent = `Niveau ${currentLevel}`;
+        document.body.className = `body-level-${currentLevel}`;
+    }
+    
+    function showSuccessMessage(message = positiveMessages[Math.floor(Math.random() * positiveMessages.length)]) {
+        const promptEl = document.createElement('div');
+        promptEl.className = 'prompt ok fx-pop';
+        promptEl.textContent = message;
+        content.appendChild(promptEl);
+        speakText(message);
+        playSound('correct');
+        setTimeout(() => promptEl.remove(), 1000);
+    }
+    
+    function showErrorMessage(message, correctValue) {
+        const promptEl = document.createElement('div');
+        promptEl.className = 'prompt bad fx-shake';
+        promptEl.textContent = `${message} La bonne réponse était : ${correctValue}.`;
+        content.appendChild(promptEl);
+        speakText(message);
+        playSound('wrong');
+        setTimeout(() => promptEl.remove(), 2500);
+    }
+
+    function showConfetti() {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+    }
+
+    /* === Generación de Contenido === */
+    function generateMathQuestion(type, level) {
+        let num1, num2, correct, max;
+        const rewards = { additions: 10, soustractions: 10, multiplications: 15 };
+
+        if (level <= 3) max = 10;
+        else if (level <= 6) max = 50;
+        else max = 100;
+
+        switch(type) {
+            case 'additions':
+                num1 = Math.floor(Math.random() * (max - 1)) + 1;
+                num2 = Math.floor(Math.random() * (max - num1)) + 1;
+                correct = num1 + num2;
+                break;
+            case 'soustractions':
+                num1 = Math.floor(Math.random() * (max - 1)) + 10;
+                num2 = Math.floor(Math.random() * num1);
+                correct = num1 - num2;
+                break;
+            case 'multiplications':
+                if (level <= 5) {
+                    num1 = Math.floor(Math.random() * 10) + 1;
+                    num2 = Math.floor(Math.random() * 10) + 1;
+                } else {
+                    num1 = Math.floor(Math.random() * 15) + 1;
+                    num2 = Math.floor(Math.random() * 15) + 1;
+                }
+                correct = num1 * num2;
+                break;
+        }
+
+        const options = shuffle([correct, correct + 1, correct - 1, correct + 2].filter(n => n >= 0 && n !== correct).slice(0, 3).concat(correct));
+        return {
+            questionText: `Combien font ${num1} ${type === 'additions' ? '+' : type === 'soustractions' ? '-' : 'x'} ${num2}?`,
+            options: options,
+            correct: options.indexOf(correct),
+            difficulty: level,
+            reward: { stars: level * rewards[type], coins: level * (rewards[type] / 2) }
+        };
+    }
+    
+    function generateColorQuestion(level) {
+        let questionData = {};
+        const allColors = Object.keys(colorMap);
+        const primaryColors = ['🔵 Bleu', '🟡 Jaune', '🔴 Rouge'];
+        const secondaryColors = ['🟢 Vert', '🟠 Orange', '🟣 Violet'];
+        
+        if (level <= 4) {
+            const color = shuffle(primaryColors)[0];
+            questionData = { questionText: `Quelle est la couleur ${color}?`, correct: color };
+        } else if (level <= 7) {
+            const combinations = shuffle([
+                { text: `🔵 Bleu + 🟡 Jaune`, result: '🟢 Vert' },
+                { text: `🔴 Rouge + 🟡 Jaune`, result: '🟠 Orange' },
+                { text: `🔵 Bleu + 🔴 Rouge`, result: '🟣 Violet' }
+            ]);
+            const combo = combinations[0];
+            questionData = { questionText: `Quelle couleur obtient-on en mélangeant ${combo.text}?`, correct: combo.result };
+        } else {
+            const color = shuffle(allColors.filter(c => !primaryColors.includes(c) && !secondaryColors.includes(c)))[0];
+            questionData = { questionText: `Quelle couleur est ${color}?`, correct: color };
+        }
+
+        let options = [questionData.correct];
+        while (options.length < 4) {
+            const randomColor = shuffle(allColors)[0];
+            if (!options.includes(randomColor)) {
+                options.push(randomColor);
+            }
+        }
+        questionData.options = shuffle(options);
+        questionData.correct = questionData.options.indexOf(questionData.correct);
+        return { ...questionData, difficulty: level, reward: { stars: 20, coins: 15 } };
+    }
+
+    function initializeQuestions() {
+        for (let level = 1; level <= LEVELS_PER_TOPIC; level++) {
+            for (let i = 0; i < QUESTIONS_PER_LEVEL; i++) {
+                allQuestions.additions.push(generateMathQuestion('additions', level));
+                allQuestions.soustractions.push(generateMathQuestion('soustractions', level));
+                allQuestions.multiplications.push(generateMathQuestion('multiplications', level));
+                allQuestions.colors.push(generateColorQuestion(level));
+            }
+        }
+    }
+
+    /* === Gestión de pantallas === */
+    function showTopicMenu() {
+        content.innerHTML = '';
+        const prompt = document.createElement('div');
+        prompt.className = 'question-prompt fx-bounce-in-down';
+        prompt.textContent = 'Sélectionne un sujet pour commencer.';
+        content.appendChild(prompt);
+        speakText('Sélectionne un sujet pour commencer.');
+
+        const topicsContainer = document.createElement('div');
+        topicsContainer.className = 'options-grid';
+        
+        const allTopics = [
+            { id: 'additions', text: '➕ Additions' },
+            { id: 'soustractions', text: '➖ Soustractions' },
+            { id: 'multiplications', text: '✖️ Multiplications' },
+            { id: 'number-houses', text: '🏠 Maisons des Nombres' },
+            { id: 'colors', text: '🎨 Les Couleurs' },
+            { id: 'stories', text: '📚 Contes Magiques' },
+            { id: 'memory', text: '🧠 Mémoire Magique' },
+            { id: 'sorting', text: '🗂️ Jeu de Tri' },
+            { id: 'riddles', text: '🤔 Jeu d\'énigmes' },
+            { id: 'vowels', text: '🅰️ Jeu des Vocales' },
+            { id: 'sequences', text: '➡️ Jeu des Séquences' },
+        ];
+
+        allTopics.forEach(topic => {
+            const btn = document.createElement('button');
+            btn.className = 'topic-btn fx-bounce-in-down';
+            btn.innerHTML = topic.text;
+            btn.dataset.topic = topic.id;
+            btn.style.animationDelay = `${Math.random() * 0.5}s`;
+            btn.addEventListener('click', () => {
+                currentTopic = topic.id;
+                if (topic.id === 'stories') { showStoryMenu(); }
+                else if (topic.id === 'memory') { showMemoryGameMenu(); }
+                else if (topic.id === 'sorting') { showSortingGame(1); }
+                else if (topic.id === 'riddles') { showRiddleGame(); }
+                else if (topic.id === 'vowels') { showVowelGame(); }
+                else if (topic.id === 'sequences') { showSequenceGame(); }
+                else if (topic.id === 'number-houses') { showNumberHousesGame(1); }
+                else { showLevelMenu(topic.id); }
+            });
+            topicsContainer.appendChild(btn);
+        });
+        content.appendChild(topicsContainer);
+
+        btnBack.style.display = 'none';
+        document.body.className = `body-level-1`;
+    }
+
+    function showLevelMenu(topic) {
+        currentTopic = topic;
+        content.innerHTML = '';
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.textContent = `Choisis un niveau pour ${topic}`;
+        content.appendChild(title);
+        speakText(`Choisis un niveau pour ${topic}`);
+
+        const levelsContainer = document.createElement('div');
+        levelsContainer.className = 'options-grid';
+
+        const maxLevels = {
+            'additions': 10,
+            'soustractions': 10,
+            'multiplications': 10,
+            'number-houses': 10,
+            'colors': 10,
+            'memory': MEMORY_GAME_LEVELS.length,
+            'sorting': 10,
+            'riddles': riddles.length,
+            'vowels': words.length,
+            'sequences': sequences.length,
+            'stories': magicStories.length
+        };
+        const totalLevels = maxLevels[currentTopic] || LEVELS_PER_TOPIC;
+        
+        for (let i = 1; i <= totalLevels; i++) {
+            const levelBtn = document.createElement('div');
+            levelBtn.className = 'option level-btn fx-bounce-in-down';
+            levelBtn.textContent = `Niveau ${i}`;
+            levelBtn.style.animationDelay = `${Math.random() * 0.5}s`;
+            if (answeredQuestions[`${currentTopic}-${i}`] === 'completed') {
+                levelBtn.classList.add('correct');
+            }
+            levelBtn.addEventListener('click', () => {
+                currentLevel = i;
+                if (currentTopic === 'number-houses') { showNumberHousesGame(currentLevel); }
+                else if (currentTopic === 'colors') { showColorGame(currentLevel); }
+                else if (currentTopic === 'sorting') { showSortingGame(currentLevel); }
+                else if (currentTopic === 'vowels') { loadVowelQuestion(currentLevel - 1); }
+                else if (currentTopic === 'riddles') { loadRiddleQuestion(currentLevel - 1); }
+                else if (currentTopic === 'sequences') { loadSequenceQuestion(currentLevel - 1); }
+                else if (currentTopic === 'memory') { showMemoryGame(MEMORY_GAME_LEVELS[currentLevel - 1].pairs); }
+                else { currentQuestionIndex = 0; loadQuestion(0); }
+            });
+            levelsContainer.appendChild(levelBtn);
+        }
+        content.appendChild(levelsContainer);
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux sujets';
+        btnBack.onclick = showTopicMenu;
+    }
+    
+    function handleOptionClick(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => opt.removeEventListener('click', handleOptionClick));
+        
+        const questionsForLevel = allQuestions[currentTopic].filter(q => q.difficulty === currentLevel);
+        const questionData = questionsForLevel[currentQuestionIndex];
+        
+        const userAnswerIndex = parseInt(selected.dataset.index, 10);
+        const correctAnswerIndex = questionData.correct;
+        const correctValue = questionData.options[correctAnswerIndex];
+
+        if (userAnswerIndex === correctAnswerIndex) {
+            selected.classList.add('correct');
+            userScore.stars += questionData.reward.stars;
+            userScore.coins += questionData.reward.coins;
+            showSuccessMessage();
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`.option[data-index="${correctAnswerIndex}"]`);
+            if (correctOption) {
+                correctOption.classList.add('correct');
+            }
+            showErrorMessage(`❌ -5 pièces.`, correctValue);
+        }
+        updateUI();
+
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUESTIONS_PER_LEVEL) {
+                loadQuestion(currentQuestionIndex);
+            } else {
+                answeredQuestions[`${currentTopic}-${currentLevel}`] = 'completed';
+                const winPrompt = document.createElement('div');
+                winPrompt.className = 'prompt ok fx-pop';
+                winPrompt.textContent = `Bravo, tu as complété le Niveau ${currentLevel} !`;
+                content.appendChild(winPrompt);
+                speakText(`Bravo, tu as complété le Niveau ${currentLevel} !`);
+                setTimeout(() => showLevelMenu(currentTopic), 2000);
+            }
+        }, 2500);
+    }
+    
+    function loadQuestion(index) {
+        currentQuestionIndex = index;
+        content.innerHTML = '';
+        updateUI();
+
+        const questionsForLevel = allQuestions[currentTopic].filter(q => q.difficulty === currentLevel);
+        const questionData = questionsForLevel[index];
+        const fragment = document.createDocumentFragment();
+
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.innerHTML = questionData.questionText;
+        fragment.appendChild(title);
+        speakText(questionData.questionText);
+
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const shuffledOptions = shuffle([...questionData.options]);
+        shuffledOptions.forEach((opt, i) => {
+            const optionEl = document.createElement('div');
+            optionEl.className = 'option fx-bounce-in-down';
+            optionEl.innerHTML = opt;
+            optionEl.style.animationDelay = `${i * 0.1 + 0.5}s`;
+            const originalIndex = questionData.options.indexOf(opt);
+            optionEl.dataset.index = originalIndex;
+            optionEl.addEventListener('click', handleOptionClick);
+            optionsContainer.appendChild(optionEl);
+        });
+        fragment.appendChild(optionsContainer);
+        content.appendChild(fragment);
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+    /* === Juegos Específicos === */
+    /**
+ * Muestra el juego de las Casas de los Números.
+ * @param {number} level El nivel actual del juego.
+ */
+function showNumberHousesGame(level) {
+    currentLevel = level;
+    const content = document.getElementById('content');
+    content.innerHTML = ''; 
+    updateUI();
+
+    const maxRoofNumber = (level * 5) + 15;
+    const roofNumber = Math.floor(Math.random() * (maxRoofNumber - 10)) + 10;
+    const pairsCount = Math.min(10, level * 2 + 5); 
+    const pairs = generateNumberPairs(roofNumber, pairsCount);
+
+    const container = document.createElement('div');
+    container.className = 'number-house-container fx-bounce-in-down';
+
+    const rooftop = document.createElement('div');
+    rooftop.className = 'rooftop fx-pulse';
+    rooftop.textContent = roofNumber;
+    container.appendChild(rooftop);
+
+    const instruction = document.createElement('p');
+    instruction.className = 'question-prompt';
+    instruction.textContent = `Completa las ${pairsCount} casas de los números para llegar a ${roofNumber}.`;
+    container.appendChild(instruction);
+    speakText(instruction.textContent);
+
+    const windowsContainer = document.createElement('div');
+    windowsContainer.className = 'windows';
+
+    pairs.forEach((pair, index) => {
+        const row = document.createElement('div');
+        row.className = 'window-row';
+        const isFirstHidden = Math.random() < 0.5;
+        const firstNum = isFirstHidden ? '' : pair[0];
+        const secondNum = isFirstHidden ? pair[1] : '';
+        const correctValue = isFirstHidden ? pair[0] : pair[1];
+
+        row.innerHTML = `
+            ${isFirstHidden ? `<input type="number" class="window-input" data-correct-value="${correctValue}" />` : `<span class="window-number">${firstNum}</span>`}
+            <span class="plus-sign">+</span>
+            ${isFirstHidden ? `<span class="window-number">${secondNum}</span>` : `<input type="number" class="window-input" data-correct-value="${correctValue}" />`}
+            <span class="equal-sign">=</span>
+            <span class="window-number">${roofNumber}</span>
+        `;
+        windowsContainer.appendChild(row);
+    });
+
+    container.appendChild(windowsContainer);
+
+    const checkBtn = document.createElement('button');
+    checkBtn.id = 'checkHouseBtn';
+    checkBtn.className = 'submit-btn fx-bounce-in-down';
+    checkBtn.textContent = 'Vérifier';
+    checkBtn.setAttribute('aria-label', 'Vérifier les réponses');
+    checkBtn.style.animationDelay = `${pairs.length * 0.1 + 0.5}s`;
+    container.appendChild(checkBtn);
+    content.appendChild(container);
+
+    btnBack.style.display = 'inline-block';
+    btnBack.textContent = 'Retour aux niveaux';
+    btnBack.onclick = () => showLevelMenu(currentTopic);
+
+    checkBtn.addEventListener('click', handleCheckHouses);
+}
+
+/**
+ * Maneja la lógica de verificación del juego.
+ */
+function handleCheckHouses() {
+    const allInputs = document.querySelectorAll('.window-input');
+    let allCorrect = true;
+    let correctCount = 0;
+    const checkBtn = document.getElementById('checkHouseBtn');
+
+    checkBtn.disabled = true;
+
+    let incorrectValues = [];
+    allInputs.forEach(input => {
+        const inputValue = parseInt(input.value, 10);
+        const correctValue = parseInt(input.dataset.correctValue, 10);
+        
+        input.classList.remove('correct', 'incorrect', 'fx-shake');
+
+        if (inputValue === correctValue) {
+            input.classList.add('correct');
+            input.disabled = true;
+            correctCount++;
+        } else {
+            input.classList.add('incorrect', 'fx-shake');
+            setTimeout(() => input.classList.remove('fx-shake'), 1000);
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            allCorrect = false;
+            incorrectValues.push(`Valor esperado: ${correctValue}`);
+        }
+    });
+
+    updateUI();
+
+    if (allCorrect) {
+        userScore.stars += 50;
+        userScore.coins += 50;
+        answeredQuestions[`${currentTopic}-${currentLevel}`] = 'completed';
+        showSuccessMessage('¡Bravo! Todas las casas están correctas. 🦄✨');
+        showConfetti();
+        checkBtn.textContent = 'Niveau suivant';
+        checkBtn.onclick = () => {
+            if (currentLevel < LEVELS_PER_TOPIC) {
+                showNumberHousesGame(currentLevel + 1);
+            } else {
+                win();
+            }
+        };
+        checkBtn.disabled = false;
+    } else {
+        const message = `${correctCount} respuestas correctas. ${allInputs.length - correctCount} incorrectas. -5 monedas.`;
+        showErrorMessage(message, incorrectValues.join(', '));
+        setTimeout(() => checkBtn.disabled = false, 500); 
+    }
+}
+
+/**
+ * Genera pares de números cuya suma es igual a 'sum'.
+ * @param {number} sum El valor del tejado de la casa.
+ * @param {number} count La cantidad de pares a generar.
+ * @returns {Array<Array<number>>} Un array de pares de números.
+ */
+function generateNumberPairs(sum, count) {
+    const pairs = [];
+    const usedPairs = new Set(); 
+
+    while (pairs.length < count) {
+        const num1 = Math.floor(Math.random() * (sum + 1)); 
+        const num2 = sum - num1;
+        
+        const pairKey = num1 < num2 ? `${num1}-${num2}` : `${num2}-${num1}`;
+
+        if (!usedPairs.has(pairKey)) {
+            pairs.push([num1, num2]);
+            usedPairs.add(pairKey);
+        }
+    }
+    return pairs;
+}
+
+    function showColorGame(level) {
+        currentTopic = 'colors';
+        currentLevel = level;
+        currentQuestionIndex = 0;
+        loadColorQuestion(0);
+    }
+    
+    function loadColorQuestion(index) {
+        currentQuestionIndex = index;
+        content.innerHTML = '';
+        updateUI();
+        
+        const questionsForLevel = allQuestions.colors.filter(q => q.difficulty === currentLevel);
+        const questionData = questionsForLevel[index];
+        const fragment = document.createDocumentFragment();
+        
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.innerHTML = questionData.questionText;
+        fragment.appendChild(title);
+        speakText(questionData.questionText);
+
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const shuffledOptions = shuffle([...questionData.options]);
+        shuffledOptions.forEach((opt, i) => {
+            const optionEl = document.createElement('button');
+            optionEl.className = 'color-option-button fx-bounce-in-down';
+            optionEl.style.animationDelay = `${i * 0.1 + 0.5}s`;
+            const colorName = colorMap[opt];
+            if (colorName) { optionEl.classList.add(`color-${colorName}`); }
+            optionEl.innerHTML = opt;
+            const originalIndex = questionData.options.indexOf(opt);
+            optionEl.dataset.index = originalIndex;
+            optionEl.addEventListener('click', handleColorOptionClick);
+            optionsContainer.appendChild(optionEl);
+        });
+        fragment.appendChild(optionsContainer);
+        content.appendChild(fragment);
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+    
+    function handleColorOptionClick(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.color-option-button');
+        options.forEach(opt => opt.removeEventListener('click', handleColorOptionClick));
+        
+        const questionsForLevel = allQuestions.colors.filter(q => q.difficulty === currentLevel);
+        const questionData = questionsForLevel[currentQuestionIndex];
+        const userAnswerIndex = parseInt(selected.dataset.index, 10);
+        const correctAnswerIndex = questionData.correct;
+        const correctValue = questionData.options[correctAnswerIndex];
+
+        if (userAnswerIndex === correctAnswerIndex) {
+            selected.classList.add('correct');
+            userScore.stars += questionData.reward.stars;
+            userScore.coins += questionData.reward.coins;
+            showSuccessMessage();
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`.color-option-button[data-index="${correctAnswerIndex}"]`);
+            if (correctOption) { correctOption.classList.add('correct'); }
+            showErrorMessage(`❌ -5 pièces.`, correctValue);
+        }
+        updateUI();
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUESTIONS_PER_LEVEL) {
+                loadColorQuestion(currentQuestionIndex);
+            } else {
+                answeredQuestions[`${currentTopic}-${currentLevel}`] = 'completed';
+                showSuccessMessage(`Bravo, tu as complété le Niveau ${currentLevel} !`);
+                setTimeout(() => showLevelMenu(currentTopic), 2000);
+            }
+        }, 2500);
+    }
+
+    function showStoryMenu() {
+        content.innerHTML = '';
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.textContent = 'Choisis un conte magique ✨';
+        content.appendChild(title);
+        speakText('Choisis un conte magique');
+        
+        const storiesContainer = document.createElement('div');
+        storiesContainer.className = 'options-grid';
+        
+        magicStories.forEach((story, index) => {
+            const storyBtn = document.createElement('button');
+            storyBtn.className = 'topic-btn fx-bounce-in-down';
+            storyBtn.style.animationDelay = `${index * 0.1}s`;
+            storyBtn.innerHTML = `📚 ${story.title}`;
+            storyBtn.addEventListener('click', () => showMagicStory(index));
+            storiesContainer.appendChild(storyBtn);
+        });
+        
+        content.appendChild(storiesContainer);
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux sujets';
+        btnBack.onclick = showTopicMenu;
+    }
+
+    function showMagicStory(storyIndex) {
+        content.innerHTML = '';
+        const story = magicStories[storyIndex];
+        const storyContainer = document.createElement('div');
+        storyContainer.className = 'story-container fx-bounce-in-down';
+        storyContainer.innerHTML = `<h2>${story.title}</h2><img src="${story.image}" alt="${story.title}" />`;
+        
+        story.text.forEach(paragraph => {
+            const p = document.createElement('p');
+            p.textContent = paragraph;
+            storyContainer.appendChild(p);
+        });
+        
+        for(let i = 0; i < 5; i++) {
+          const sparkle = document.createElement('span');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = '✨';
+          sparkle.style.top = `${Math.random() * 100}%`;
+          sparkle.style.left = `${Math.random() * 100}%`;
+          sparkle.style.animationDelay = `${Math.random() * 2}s`;
+          storyContainer.appendChild(sparkle);
+        }
+
+        const startQuizBtn = document.createElement('button');
+        startQuizBtn.className = 'btn submit-btn fx-bounce-in-down';
+        startQuizBtn.textContent = 'Commencer le quiz';
+        startQuizBtn.style.marginTop = '2rem';
+        startQuizBtn.addEventListener('click', () => startStoryQuiz(story.quiz));
+        
+        content.appendChild(storyContainer);
+        content.appendChild(startQuizBtn);
+        
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux contes';
+        btnBack.onclick = showStoryMenu;
+        
+        const fullStoryText = story.text.join(' ');
+        speakText(story.title + '. ' + fullStoryText);
+    }
+    
+    function startStoryQuiz(quizQuestions) {
+        storyQuiz = quizQuestions;
+        currentQuestionIndex = 0;
+        loadQuizQuestion();
+    }
+    
+    function loadQuizQuestion() {
+        if (currentQuestionIndex >= storyQuiz.length) {
+            showQuizResults();
+            return;
+        }
+        
+        content.innerHTML = '';
+        const questionData = storyQuiz[currentQuestionIndex];
+        const fragment = document.createDocumentFragment();
+        
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.innerHTML = `Question ${currentQuestionIndex + 1}:<br>${questionData.question}`;
+        fragment.appendChild(title);
+        speakText(questionData.question);
+        
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const shuffledOptions = shuffle([...questionData.options]);
+        shuffledOptions.forEach((opt, i) => {
+            const optionEl = document.createElement('button');
+            optionEl.className = 'option fx-bounce-in-down';
+            optionEl.style.animationDelay = `${i * 0.1 + 0.5}s`;
+            optionEl.innerHTML = opt;
+            const originalIndex = questionData.options.indexOf(opt);
+            optionEl.dataset.index = originalIndex;
+            optionEl.addEventListener('click', handleStoryQuizAnswer);
+            optionsContainer.appendChild(optionEl);
+        });
+        fragment.appendChild(optionsContainer);
+        content.appendChild(fragment);
+
+        btnBack.textContent = 'Retour au menu des contes';
+        btnBack.onclick = showStoryMenu;
+    }
+    
+    function handleStoryQuizAnswer(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => opt.removeEventListener('click', handleStoryQuizAnswer));
+        
+        const questionData = storyQuiz[currentQuestionIndex];
+        const userAnswerIndex = parseInt(selected.dataset.index, 10);
+        const correctAnswerIndex = questionData.correct;
+        const correctValue = questionData.options[correctAnswerIndex];
+
+        if (userAnswerIndex === correctAnswerIndex) {
+            selected.classList.add('correct');
+            userScore.stars += 15;
+            userScore.coins += 10;
+            showSuccessMessage('Bonne réponse !');
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`.option[data-index="${correctAnswerIndex}"]`);
+            if (correctOption) {
+                correctOption.classList.add('correct');
+            }
+            showErrorMessage('Mauvaise réponse.', correctValue);
+        }
+        updateUI();
+        
+        setTimeout(() => {
+            currentQuestionIndex++;
+            loadQuizQuestion();
+        }, 2000);
+    }
+    
+    function showQuizResults() {
+        content.innerHTML = `
+            <div class="prompt ok fx-pop">
+                Quiz terminé ! 🎉
+                <p>Tu as gagné des étoiles et des pièces !</p>
+            </div>
+            <button class="btn submit-btn fx-bounce-in-down" onclick="showStoryMenu()">Retourner aux contes</button>
+        `;
+        speakText('Quiz terminé ! Bravo !');
+        btnBack.textContent = 'Retourner au Menu Principal';
+        btnBack.onclick = showTopicMenu;
+    }
+
+
+    function showMemoryGameMenu() {
+      content.innerHTML = `
+        <div class="question-prompt fx-bounce-in-down">
+          Choisis un niveau de mémoire
+        </div>
+        <div class="options-grid">
+          ${MEMORY_GAME_LEVELS.map(level => `
+            <button class="topic-btn fx-bounce-in-down" onclick="showMemoryGame(${level.pairs})" style="animation-delay: ${Math.random() * 0.5}s;">
+              Niveau ${level.level}<br>
+              ${level.pairs} paires
+            </button>
+          `).join('')}
+        </div>
+      `;
+      btnBack.style.display = 'inline-block';
+      btnBack.textContent = 'Retour aux sujets';
+      btnBack.onclick = showTopicMenu;
+    }
+
+    function showMemoryGame(pairsCount) {
+        content.innerHTML = '';
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.textContent = 'Trouve toutes les paires !';
+        content.appendChild(title);
+        speakText('Trouve toutes les paires !');
+
+        const memoryGrid = document.createElement('div');
+        memoryGrid.className = 'memory-grid';
+        const levelConfig = MEMORY_GAME_LEVELS.find(l => l.pairs === pairsCount);
+        if (levelConfig) {
+          const gridSize = Math.sqrt(pairsCount * 2);
+          memoryGrid.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+        }
+        content.appendChild(memoryGrid);
+
+        const cardEmojis = Object.values(emoji).slice(6, 6 + pairsCount);
+        const gameCards = shuffle([...cardEmojis, ...cardEmojis]);
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let lockBoard = false;
+
+        gameCards.forEach((emoji, index) => {
+            const card = document.createElement('div');
+            card.className = 'memory-card fx-bounce-in-down';
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.innerHTML = `<span style="opacity:0;">${emoji}</span>`;
+            card.addEventListener('click', () => flipCard(card, emoji, index));
+            memoryGrid.appendChild(card);
+        });
+
+        function flipCard(card, emoji, index) {
+            if (lockBoard) return;
+            if (card.classList.contains('flipped')) return;
+
+            card.classList.add('flipped');
+            card.querySelector('span').style.opacity = '1';
+            flippedCards.push({ card, emoji, index });
+
+            if (flippedCards.length === 2) {
+                lockBoard = true;
+                const [card1, card2] = flippedCards;
+                if (card1.emoji === card2.emoji) {
+                    card1.card.classList.add('matched');
+                    card2.card.classList.add('matched');
+                    matchedPairs++;
+                    userScore.stars += 20;
+                    userScore.coins += 10;
+                    playSound('correct');
+                    updateUI();
+                    flippedCards = [];
+                    lockBoard = false;
+                    if (matchedPairs === pairsCount) {
+                        showSuccessMessage('🦄 Toutes les paires trouvées !');
+                        showConfetti();
+                        setTimeout(showMemoryGameMenu, 2000);
+                    }
+                } else {
+                    setTimeout(() => {
+                        card1.card.classList.remove('flipped');
+                        card2.card.classList.remove('flipped');
+                        card1.card.querySelector('span').style.opacity = '0';
+                        card2.card.querySelector('span').style.opacity = '0';
+                        flippedCards = [];
+                        lockBoard = false;
+                        userScore.coins = Math.max(0, userScore.coins - 5);
+                        playSound('wrong');
+                        updateUI();
+                        showErrorMessage('Mauvaise réponse.', `Il fallait trouver une paire de ${card1.emoji}`);
+                    }, 1000);
+                }
+            }
+        }
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux de mémoire';
+        btnBack.onclick = showMemoryGameMenu;
+    }
+    
+    /**
+     * Muestra el juego de ordenar.
+     * @param {number} level El nivel de dificultad.
+     */
+    function showSortingGame(level) {
+        currentLevel = level;
+        content.innerHTML = '';
+        updateUI();
+
+        const container = document.createElement('div');
+        container.className = 'sorting-container fx-bounce-in-down';
+
+        const instruction = document.createElement('p');
+        instruction.className = 'question-prompt';
+        container.appendChild(instruction);
+        
+        const listContainer = document.createElement('div');
+        listContainer.className = 'sorting-list';
+        container.appendChild(listContainer);
+        
+        const checkBtn = document.createElement('button');
+        checkBtn.className = 'submit-btn fx-bounce-in-down';
+        checkBtn.textContent = 'Vérifier';
+        container.appendChild(checkBtn);
+        
+        content.appendChild(container);
+        
+        let items, sortedItems;
+        if (level === 1) { // Números
+            items = shuffle([5, 2, 8, 1, 6]);
+            sortedItems = items.slice().sort((a, b) => a - b);
+            instruction.textContent = "Trie ces nombres du plus petit au plus grand.";
+        } else if (level === 2) { // Colores
+            items = shuffle(['🔴', '🔵', '🟢', '🟡', '🟣']);
+            sortedItems = ['🔴', '🔵', '🟢', '🟡', '🟣'];
+            instruction.textContent = "Trie ces couleurs dans l'ordre de l'arc-en-ciel.";
+        } else if (level === 3) { // Animales
+             items = shuffle(['🐶', '🐱', '🐰', '🐻', '🐼']);
+             sortedItems = ['🐶', '🐱', '🐰', '🐻', '🐼'];
+             instruction.textContent = "Trie ces animaux.";
+        } else if (level === 4) { // Numeros romanos
+            items = shuffle(['I', 'V', 'X', 'L', 'C']);
+            sortedItems = ['I', 'V', 'X', 'L', 'C'];
+            instruction.textContent = "Trie ces nombres romains du plus petit au plus grand.";
+        } else if (level === 5) { // Días de la semana
+            items = shuffle(['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi']);
+            sortedItems = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+            instruction.textContent = "Trie ces jours de la semaine.";
+        } else if (level === 6) { // Meses del año
+            items = shuffle(['Janvier', 'Février', 'Mars', 'Avril']);
+            sortedItems = ['Janvier', 'Février', 'Mars', 'Avril'];
+            instruction.textContent = "Trie ces mois dans l'ordre de l'année.";
+        } else if (level === 7) { // Letras
+            items = shuffle(['d', 'c', 'b', 'a']);
+            sortedItems = ['a', 'b', 'c', 'd'];
+            instruction.textContent = "Trie ces lettres dans l'ordre alphabétique.";
+        } else if (level === 8) { // Frutas
+            items = shuffle(['🍎', '🍌', '🍇', '🍊']);
+            sortedItems = ['🍎', '🍌', '🍇', '🍊'];
+            instruction.textContent = "Trie ces fruits par ordre de couleur (rouge, jaune, violet, orange).";
+        } else if (level === 9) { // Tamano
+            items = shuffle(['petit', 'moyen', 'grand', 'énorme']);
+            sortedItems = ['petit', 'moyen', 'grand', 'énorme'];
+            instruction.textContent = "Trie ces mots du plus petit au plus grand.";
+        } else { // Sumas
+            items = shuffle(['5+2', '1+3', '4+1', '3+3']);
+            sortedItems = ['1+3', '4+1', '3+3', '5+2'];
+            instruction.textContent = "Trie ces additions par ordre de résultat croissant.";
+        }
+        
+        speakText(instruction.textContent);
+
+        let draggedItem = null;
+
+        items.forEach(item => {
+            const el = document.createElement('div');
+            el.className = 'sortable-item';
+            el.textContent = item;
+            el.draggable = true;
+            listContainer.appendChild(el);
+            
+            el.addEventListener('dragstart', () => {
+                draggedItem = el;
+                setTimeout(() => el.classList.add('dragging'), 0);
+            });
+            
+            el.addEventListener('dragend', () => {
+                draggedItem.classList.remove('dragging');
+                draggedItem = null;
+            });
+        });
+
+        listContainer.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            const afterElement = getDragAfterElement(listContainer, e.clientX);
+            if (afterElement == null) {
+                listContainer.appendChild(draggedItem);
+            } else {
+                listContainer.insertBefore(draggedItem, afterElement);
+            }
+        });
+
+        function getDragAfterElement(container, x) {
+            const draggableElements = [...container.querySelectorAll('.sortable-item:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = x - box.left - box.width / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        checkBtn.addEventListener('click', () => {
+            const userOrder = [...listContainer.children].map(el => el.textContent);
+            const isCorrect = userOrder.every((item, index) => item == sortedItems[index]);
+            
+            if (isCorrect) {
+                userScore.stars += 30;
+                userScore.coins += 20;
+                showSuccessMessage('C\'est bien trié ! 🎉');
+                showConfetti();
+                checkBtn.textContent = "Niveau suivant";
+                checkBtn.onclick = () => {
+                    if (currentLevel < 10) showSortingGame(currentLevel + 1);
+                    else showLevelMenu(currentTopic);
+                };
+            } else {
+                userScore.coins = Math.max(0, userScore.coins - 5);
+                showErrorMessage('Ce n\'est pas le bon ordre.', `La bonne réponse était: ${sortedItems.join(', ')}`);
+            }
+            updateUI();
+        });
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+    
+    /**
+     * Muestra el juego de adivinanzas.
+     */
+    function showRiddleGame() {
+        currentTopic = 'riddles';
+        showLevelMenu(currentTopic);
+    }
+    
+    function loadRiddleQuestion(index) {
+        if (index >= riddles.length) {
+            win();
+            return;
+        }
+        
+        currentQuestionIndex = index;
+        content.innerHTML = '';
+        updateUI();
+        
+        const riddleData = riddles[currentQuestionIndex];
+        const fragment = document.createDocumentFragment();
+        
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.innerHTML = riddleData.riddle;
+        fragment.appendChild(title);
+        speakText(riddleData.riddle);
+
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const shuffledOptions = shuffle([...riddleData.options]);
+        shuffledOptions.forEach((opt, i) => {
+            const optionEl = document.createElement('button');
+            optionEl.className = 'option fx-bounce-in-down';
+            optionEl.style.animationDelay = `${i * 0.1 + 0.5}s`;
+            optionEl.innerHTML = opt;
+            const originalIndex = riddleData.options.indexOf(opt);
+            optionEl.dataset.index = originalIndex;
+            optionEl.addEventListener('click', handleRiddleAnswer);
+            optionsContainer.appendChild(optionEl);
+        });
+        fragment.appendChild(optionsContainer);
+        content.appendChild(fragment);
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+    
+    function handleRiddleAnswer(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => opt.removeEventListener('click', handleRiddleAnswer));
+        
+        const riddleData = riddles[currentQuestionIndex];
+        const userAnswerIndex = parseInt(selected.dataset.index, 10);
+        const correctAnswerIndex = riddleData.correct;
+        const correctValue = riddleData.options[correctAnswerIndex];
+
+        if (userAnswerIndex === correctAnswerIndex) {
+            selected.classList.add('correct');
+            userScore.stars += riddleData.reward.stars;
+            userScore.coins += riddleData.reward.coins;
+            showSuccessMessage('Bonne réponse !');
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`[data-index="${correctAnswerIndex}"]`);
+            if (correctOption) {
+                correctOption.classList.add('correct');
+            }
+            showErrorMessage('Mauvaise réponse.', correctValue);
+        }
+        updateUI();
+        setTimeout(() => {
+            currentQuestionIndex++;
+            loadRiddleQuestion(currentQuestionIndex);
+        }, 2000);
+    }
+    
+    // --- NOUVEAUX JEUX ---
+
+    function showVowelGame() {
+        currentTopic = 'vowels';
+        showLevelMenu(currentTopic);
+    }
+    
+    function loadVowelQuestion(index) {
+        if (index >= words.length) {
+            win();
+            return;
+        }
+
+        currentQuestionIndex = index;
+        content.innerHTML = '';
+        updateUI();
+
+        const wordData = words[index];
+        const word = wordData.word;
+        const vowels = ['a', 'e', 'i', 'o', 'u'];
+        const correctVowel = vowels.find(v => word.includes(v));
+        const blankedWord = word.replace(correctVowel, '<span class="blank"></span>');
+        
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.innerHTML = `Quelle voyelle manque ? <div class="word-with-blank">${blankedWord}</div>`;
+        content.appendChild(title);
+        
+        const imageContainer = document.createElement('div');
+        imageContainer.className = 'image-container fx-bounce-in-down';
+        imageContainer.innerHTML = `<img src="${wordData.image}" alt="${word}" />`;
+        content.appendChild(imageContainer);
+
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const options = shuffle([...vowels.filter(v => v !== correctVowel).slice(0, 3), correctVowel]);
+        options.forEach(opt => {
+            const optionEl = document.createElement('button');
+            optionEl.className = 'option fx-bounce-in-down';
+            optionEl.textContent = opt.toUpperCase();
+            optionEl.dataset.vowel = opt;
+            optionEl.addEventListener('click', handleVowelAnswer);
+            optionsContainer.appendChild(optionEl);
+        });
+        content.appendChild(optionsContainer);
+        speakText(`Quelle voyelle manque ? ${wordData.hint}`);
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+
+    function handleVowelAnswer(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => opt.removeEventListener('click', handleVowelAnswer));
+
+        const wordData = words[currentQuestionIndex];
+        const word = wordData.word;
+        const vowels = ['a', 'e', 'i', 'o', 'u'];
+        const correctVowel = vowels.find(v => word.includes(v));
+        const userAnswer = selected.dataset.vowel;
+        
+        if (userAnswer === correctVowel) {
+            selected.classList.add('correct');
+            userScore.stars += 10;
+            userScore.coins += 5;
+            showSuccessMessage('C\'est la bonne voyelle !');
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`[data-vowel="${correctVowel}"]`);
+            if (correctOption) {
+                correctOption.classList.add('correct');
+            }
+            showErrorMessage('Mauvaise réponse.', correctVowel.toUpperCase());
+        }
+        updateUI();
+
+        setTimeout(() => {
+            loadVowelQuestion(currentQuestionIndex + 1);
+        }, 2000);
+    }
+
+    function showSequenceGame() {
+        currentTopic = 'sequences';
+        showLevelMenu(currentTopic);
+    }
+
+    function loadSequenceQuestion(index) {
+        if (index >= sequences.length) {
+            win();
+            return;
+        }
+
+        currentQuestionIndex = index;
+        content.innerHTML = '';
+        updateUI();
+
+        const questionData = sequences[index];
+        const title = document.createElement('div');
+        title.className = 'question-prompt fx-bounce-in-down';
+        title.textContent = 'Quel est le prochain élément de la séquence ?';
+        content.appendChild(title);
+
+        const sequenceContainer = document.createElement('div');
+        sequenceContainer.className = 'sequence-container fx-bounce-in-down';
+        questionData.items.forEach(item => {
+            const itemEl = document.createElement('span');
+            itemEl.className = 'sequence-item';
+            itemEl.textContent = item;
+            sequenceContainer.appendChild(itemEl);
+        });
+        content.appendChild(sequenceContainer);
+
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'options-grid';
+        
+        const shuffledOptions = shuffle([...questionData.options]);
+        shuffledOptions.forEach(opt => {
+            const optionEl = document.createElement('button');
+            optionEl.className = 'option fx-bounce-in-down';
+            optionEl.textContent = opt;
+            optionEl.dataset.value = opt;
+            optionEl.addEventListener('click', handleSequenceAnswer);
+            optionsContainer.appendChild(optionEl);
+        });
+        content.appendChild(optionsContainer);
+        speakText('Quel est le prochain élément de la séquence ?');
+
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retour aux niveaux';
+        btnBack.onclick = () => showLevelMenu(currentTopic);
+    }
+    
+    function handleSequenceAnswer(event) {
+        const selected = event.target;
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => opt.removeEventListener('click', handleSequenceAnswer));
+        
+        const questionData = sequences[currentQuestionIndex];
+        const userAnswer = selected.dataset.value;
+        const correctValue = questionData.correct;
+
+        if (userAnswer === correctValue) {
+            selected.classList.add('correct');
+            userScore.stars += 15;
+            userScore.coins += 10;
+            showSuccessMessage('Tu as trouvé le bon ordre !');
+            showConfetti();
+        } else {
+            selected.classList.add('wrong');
+            userScore.coins = Math.max(0, userScore.coins - 5);
+            const correctOption = document.querySelector(`[data-value="${correctValue}"]`);
+            if (correctOption) {
+                correctOption.classList.add('correct');
+            }
+            showErrorMessage('Mauvaise réponse.', correctValue);
+        }
+        updateUI();
+
+        setTimeout(() => {
+            loadSequenceQuestion(currentQuestionIndex + 1);
+        }, 2000);
+    }
+
+    function win() {
+        content.innerHTML = `<div class="question-prompt fx-pop">Tu as complété toutes les questions! 🎉</div>
+                            <div class="prompt ok">Ton score final : ${userScore.stars} étoiles et ${userScore.coins} pièces.</div>`;
+        speakText("Tu as complété toutes les questions! Félicitations pour ton score final.");
+        btnBack.style.display = 'inline-block';
+        btnBack.textContent = 'Retourner au Menu Principal';
+        btnBack.onclick = showTopicMenu;
+    }
+
+    // Inicio del juego
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeQuestions();
+        showTopicMenu();
+        btnBack.addEventListener('click', showTopicMenu);
+    });
+  </script>
+</body>
+</html>

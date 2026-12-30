@@ -1,22 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Recreo: games to play together</title>
-    <meta name="description" content="More than 50 games for family and friends, on one iPad or several, with the TV as the big screen." />
-    <meta property="og:title" content="Recreo: games to play together" />
-    <meta property="og:description" content="More than 50 games for family and friends, on one iPad or several, with the TV as the big screen." />
-    <meta property="og:image" content="https://oryxen.cloud/recreo/icon-192.png" />
-    <link rel="canonical" href="https://antoleod.github.io/Recreo/" />
-    <link rel="icon" href="icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Recreo</title>
     <script>
-      // Keeps the room number of a shared link (#sala=1234).
-      location.replace('https://antoleod.github.io/Recreo/' + location.hash);
+      // En una tele se abre su propia página, más ligera.
+      if (/SMART-TV|SmartTV|Web0S|BRAVIA|GoogleTV|Android TV|MiTV/i.test(navigator.userAgent)) location.replace('tele.html' + location.hash);
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=https://antoleod.github.io/Recreo/" /></noscript>
+    <meta name="description" content="Juegos cortos para jugar entre amigos, en un iPad o en varios." />
+    <meta name="theme-color" content="#1d2b64" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Recreo" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // Una pestaña que llegó con la caché antigua puede haber cargado el
+      // menú anterior antes de que el nuevo worker terminara de instalarse.
+      if (location.hash === '#asfalto' && navigator.serviceWorker?.controller) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          const menu = document.querySelector('#asfalto #opciones')
+          if ((!menu || menu.getClientRects().length) && !document.querySelector('#atlas[open]'))
+            location.reload()
+        }, { once: true })
+      }
+    </script>
+    <script type="module" src="./assets/prep-asfalto.js"></script>
+    <script type="module" crossorigin src="./assets/index-dR_kiA-J.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/mando-DxBCQPgE.js">
+    <link rel="modulepreload" crossorigin href="./assets/pantalla-CI9cYKe2.js">
+    <link rel="modulepreload" crossorigin href="./assets/paisaje-ik0u3umm.js">
+    <link rel="modulepreload" crossorigin href="./assets/playback-ontMK8x-.js">
+    <link rel="modulepreload" crossorigin href="./assets/pull-DenV8BOE.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-BeeFhdeb.js">
+    <link rel="stylesheet" crossorigin href="./assets/mando-ChevTPiN.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BdQEJ2ZN.css">
   </head>
   <body>
-    <a href="https://antoleod.github.io/Recreo/">Play Recreo</a>
+    <div id="app"></div>
   </body>
 </html>

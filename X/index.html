@@ -1,0 +1,39 @@
+
+<!doctype html><html><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="styles.css"/>
+<title>Math Blocks</title>
+</head>
+<body>
+<header>
+  <strong>🧱 Math Blocks</strong>
+  <div class="right">
+    <button id="lang">FR</button>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h1>Version 1</h1>
+    <div class="row">
+      <a href="compose.html"><button>Composer</button></a>
+      <a href="subtract.html"><button>Soustraire</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>Version 3 (nouvelle)</h1>
+    <div class="row">
+      <a href="compose_v3.html"><button class="primary">Composer V3</button></a>
+      <a href="subtract_v3.html"><button class="primary">Soustraire V3</button></a>
+      <a href="multiply_v3.html"><button class="primary">Multiplications</button></a>
+    </div>
+  </div>
+</main>
+<script type="module">
+import {getLang,setLang} from "./app.js";
+const b=document.getElementById("lang");
+b.textContent=getLang().toUpperCase();
+b.onclick=()=>{setLang(getLang()==="fr"?"nl":"fr");location.reload()}
+</script>
+</body></html>

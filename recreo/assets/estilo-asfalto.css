@@ -1,0 +1,380 @@
+#asfalto {
+  --oro: #ff752e;
+  color: #eaf6ff;
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #081328;
+  font: 600 16px/1.35 system-ui,sans-serif;
+  text-align: left;
+  user-select: none;
+  touch-action: none;
+}
+#asfalto [hidden] { display: none !important }
+#asfalto canvas, #asfalto .sombra { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+#asfalto .sombra {
+  pointer-events:none;
+  background:linear-gradient(90deg,#050c1af7,#051127d6 31%,transparent 62%),radial-gradient(ellipse at 60% 48%,transparent 53%,#05112680);
+}
+#asfalto.corriendo .sombra, #asfalto.libre .sombra { background:radial-gradient(ellipse,transparent 58%,#040c207a) }
+#asfalto.libre canvas { touch-action:none;cursor:grab }
+#asfalto.libre canvas:active { cursor:grabbing }
+#asfalto.tocado { box-shadow:inset 0 0 80px #ff3155 }
+#asfalto nav { position:absolute;top:max(14px,env(safe-area-inset-top));left:4%;right:4%;display:flex;justify-content:space-between;z-index:2 }
+#asfalto button, #asfalto a, #asfalto input {
+  font:800 16px system-ui; color:inherit; border:1px solid #fff4; border-radius:12px;
+  min-width:0; padding:14px 18px; background:#081328d9; text-decoration:none; cursor:pointer;
+}
+#asfalto nav > * { font-size:14px; padding:9px 14px; border-radius:24px }
+#asfalto button:hover, #asfalto a:hover { border-color:var(--oro) }
+#asfalto button:active { transform:scale(.97) }
+#asfalto #inicio, #asfalto #fin { position:absolute;top:52%;left:8%;width:min(420px,43vw); transform:translateY(-50%) }
+#asfalto small { color:var(--oro); letter-spacing:.2em; font-weight:900 }
+#asfalto h1, #asfalto h2, #asfalto #cuenta {
+  margin:.16em 0; font:italic 1000 min(7.5vw,12vh)/.86 'Arial Black',Arial,sans-serif;
+  letter-spacing:-.035em; text-shadow:0 .06em #081328; transform:skew(-4deg); color:#eaf6ff;
+}
+#asfalto em { color:var(--oro) }
+#asfalto p { margin:22px 0; font-size:17px }
+#asfalto #opciones, #asfalto form { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+#asfalto form { grid-column:1/-1 }
+#asfalto input { background:#081328dc; user-select:text; cursor:text }
+#asfalto input::placeholder { color:#b4cde0 }
+#asfalto #solo, #asfalto #otra, #asfalto [data-m="1"] { background:var(--oro);color:#081328;border-color:transparent }
+#asfalto b { margin-left:6px }
+#asfalto footer { font-size:14px; color:#c3d6e8; margin-top:18px }
+#asfalto #aviso { color:#ffe291; font-size:15px; margin:12px 0 }
+#asfalto #espera strong { display:block; font-size:45px; letter-spacing:.18em }
+#asfalto #fin { left:50%;text-align:center;transform:translate(-50%,-50%);padding:30px 12px;background:#081328ed;border-radius:22px;width:min(94%,500px) }
+#asfalto #fin h2 { font-size:clamp(36px,6vw,68px) }
+#asfalto #hud { display:flex; align-items:center; gap:24px; justify-content:center; margin:15px auto; font-size:19px; text-shadow:0 2px 6px #211532 }
+#asfalto #hud div { display:grid;font-size:12px;text-transform:uppercase;letter-spacing:.1em }
+#asfalto meter { width:150px;height:20px;accent-color:#35e6f2 }
+#asfalto #cuenta { position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font-size:min(11vw,90px);white-space:nowrap }
+#asfalto #tacto { position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:3%;right:3%;display:none;justify-content:space-between }
+#asfalto #tacto div { display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(44vw,214px) }
+#asfalto #tacto button { touch-action:none;padding:14px 4px;min-height:54px }
+#asfalto #tacto button:first-child { grid-column:span 2;background:#b72848e6 }
+@media (any-pointer:coarse),(max-width:760px) {
+  #asfalto #tacto { display:flex }
+  #asfalto footer { display:none }
+  #asfalto #hud { margin-top:65px; gap:12px;font-size:16px }
+  #asfalto meter { width:112px }
+}
+@media (max-aspect-ratio:1/1) {
+  #asfalto #inicio { left:6%;width:88%;top:auto;bottom:5%;transform:none }
+  #asfalto .sombra { background:linear-gradient(transparent 25%,#081328e6 63%,#081328) }
+  #asfalto h1 { font-size:min(15vw,10vh) }
+
+  #asfalto p { margin:14px 0;font-size:15px }
+}
+@media (max-height:560px) {
+  #asfalto #inicio { top:58%;width:min(430px,72vw);left:5% }
+  #asfalto #inicio p, #asfalto footer, #asfalto small { display:none }
+  #asfalto #inicio #aviso { display:block;margin:4px 0 }
+  #asfalto #inicio button, #asfalto input { padding:9px }
+  #asfalto h1 { font-size:12vh }
+  #asfalto #hud { margin-top:15px }
+}
+#asfalto small { display:flex;align-items:center;color:#35e6f2;gap:12px }
+#asfalto small i { width:26px;height:12px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#35e6f2 0 6px, transparent 6px 9px) }
+#asfalto #ver { color:#95f8ff;background:transparent;border:0;padding:5px 0 }
+#asfalto #ver:hover { color:white }
+#asfalto #hud { font-variant-numeric:tabular-nums }
+#asfalto #hud strong { color:#fff }
+#asfalto #hud span { color:#8efaff }
+#asfalto #orbita { position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,3vw,26px);gap:10px }
+#asfalto .orb-bar, #asfalto .orb-ruta { pointer-events:auto;display:flex;gap:6px;max-width:100%;align-items:center }
+#asfalto .orb-ruta { margin-top:auto;background:#081328dc;padding:6px 10px;border-radius:16px;width:min(600px,98%);font-size:14px }
+#asfalto #orbita button { font-size:clamp(12px,2vw,15px);padding:10px clamp(6px,1.8vw,16px);border-radius:11px }
+#asfalto #orbita button:first-child { color:#35e6f2 }
+#asfalto #orbita label { flex:none;color:#b1faff }
+#asfalto #orbita span { font-size:13px;text-align:center;text-shadow:0 1px 5px #000 }
+#asfalto #km { flex:1;padding:0;accent-color:#ff752e;touch-action:none }
+#asfalto.corriendo nav { pointer-events:none }
+#asfalto.corriendo nav > * { pointer-events:auto }
+@media (max-height:560px) {
+  #asfalto small {display:none}
+  #asfalto #inicio {width:min(360px,48vw)}
+  #asfalto #inicio button {font-size:14px}
+}
+#asfalto #medidor { position:absolute;bottom:2px;right:4px;padding:3px 6px;background:#081328dc;color:#eaf6ff;font:11px monospace;pointer-events:none }
+#asfalto meter::-webkit-meter-bar { background:#081328b8;border:1px solid #eaf6ff66 }
+#asfalto meter::-webkit-meter-optimum-value { background:linear-gradient(90deg,#2386c6,#35e6f2) }
+#asfalto meter::-moz-meter-bar { background:#35e6f2 }
+#asfalto #hud { width:max-content;padding:6px 16px;border-radius:12px;background:#08132896 }
+#asfalto #cuenta { pointer-events:none }
+#asfalto.tocado .sombra { box-shadow:inset 0 0 70px #ff3155 }
+@media (max-width:620px) and (max-height:560px) {
+  #asfalto #hud { margin-top:53px;padding:3px 10px }
+  #asfalto #tacto button { min-height:40px;padding:7px }
+}
+
+/* Selección por región y nombre. El catálogo nunca ocupa la pantalla de carrera. */
+#asfalto #elegir { display:grid;gap:3px;text-align:left;width:100%;margin:16px 0;padding:12px 16px;border-color:#35e6f288 }
+#elegir strong,#tramo b { overflow:hidden;white-space:nowrap;text-overflow:ellipsis }
+#elegir strong { color:#80faff }
+#elegir span { font-size:14px;font-weight:550 }
+#asfalto #atlas { margin:auto;color:#eaf6ff;background:#081328;border:1px solid #517799;width:min(94vw,560px);max-height:92dvh;border-radius:20px;padding:18px;touch-action:pan-y }
+#atlas[open] { display:flex;flex-direction:column;gap:10px }
+#atlas::backdrop { background:#050b19c9 }
+#asfalto #atlas header { display:flex;align-items:center;justify-content:space-between;font-size:22px;padding:0 }
+#asfalto #atlas button { padding:10px 14px;background:#193453;border-radius:10px;box-shadow:none }
+#atlas .regiones { display:flex;gap:6px }
+#atlas .regiones button { flex:1 }
+#asfalto #atlas [aria-pressed=true] { color:#081328;background:#35e6f2 }
+#asfalto #atlas #buscar { width:100%;padding:11px 14px }
+#atlas .lugares { overflow-y:auto;min-height:44px;overscroll-behavior:contain;touch-action:pan-y }
+#asfalto #atlas .lugares button { display:grid;width:100%;gap:3px;text-align:left;margin-bottom:6px;touch-action:pan-y }
+#asfalto #atlas output,#asfalto #atlas span { font:500 14px system-ui;color:#b8d5ea }
+#asfalto #atlas footer { margin:0 }
+#asfalto #tramo { display:grid;position:absolute;top:82px;left:4%;gap:3px;text-shadow:0 2px 6px black;font-size:14px;max-width:40%;background:#081328b8;padding:8px 12px;border-radius:12px }
+#tramo b { color:#83f5ff }
+#tramo.riesgo span { color:#ffca76 }
+#asfalto #turbo { position:absolute;right:4%;top:82px;touch-action:none;font-size:14px;padding:12px;background:#081328cc }
+#asfalto #turbo.listo { background:#ffbe35;color:#081328 }
+#asfalto.impulso .sombra { box-shadow:inset 0 0 54px #35e6f27d }
+@media(max-width:760px),(any-pointer:coarse) {
+  #asfalto #turbo { top:auto;bottom:calc(145px + env(safe-area-inset-bottom));right:3% }
+  #asfalto #tramo { top:123px;max-width:90%;font-size:13px }
+  #asfalto #elegir { margin:10px 0 }
+}
+@media(max-height:560px) {
+  #asfalto #inicio { top:55% }
+  #asfalto #elegir { margin:6px 0;gap:0;padding:6px 10px }
+  #asfalto #elegir span { font-size:11px }
+  #asfalto #tramo { top:65px;font-size:11px;padding:5px;max-width:45% }
+  #asfalto #turbo { top:65px;bottom:auto;padding:8px }
+  #asfalto #atlas { gap:5px;padding:9px }
+  #asfalto #atlas button { padding:5px 9px }
+}
+
+#asfalto #inclinar { font-size:clamp(11px,3vw,15px);background:#173655 }
+#asfalto #inclinar[aria-pressed=true] { background:#80faff;color:#081328 }
+#asfalto #sensor {
+  position:absolute;bottom:calc(145px + env(safe-area-inset-bottom));left:3%;max-width:60%;
+  padding:7px 10px;color:#dcfaff;background:#081328d9;border-radius:12px;font-size:12px;
+  pointer-events:none
+}
+#asfalto #sensor:empty {display:none}
+@media(max-height:560px) {
+  #asfalto #sensor {bottom:5%;left:31%;max-width:38%;text-align:center}
+}
+#asfalto #elegir {position:relative}
+#asfalto #croquis {position:absolute;right:13px;top:6px;width:28%;height:25px}
+#asfalto #elegir strong {max-width:68%}
+#asfalto nav #inclinar {display:none}
+#asfalto nav #sensor {
+  position:absolute;bottom:auto;left:50%;top:105%;transform:translateX(-50%);width:max-content;
+  max-width:90vw;background:#09172bf7
+}
+@media(any-pointer:coarse),(max-width:760px) {
+  #asfalto nav #inclinar {display:block}
+  #asfalto nav > * {font-size:clamp(11px,3.3vw,14px);padding:10px 9px}
+}
+@media(max-height:560px) {
+  #asfalto #croquis {top:2px;height:18px}
+}
+
+/* Controles de carrera y vuelta rápida. */
+#asfalto #ajustes {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#asfalto #ajustes button {font-size:14px;padding:9px 3px}
+#asfalto #modo[aria-pressed=true] {border-color:#65f4ff;color:#91f5ff}
+#asfalto #marca {letter-spacing:.03em}
+#asfalto #curva {color:#ffd694}
+#asfalto #pausa {
+  position:absolute;right:4%;top:143px;font-variant-numeric:tabular-nums;
+  padding:10px;font-size:14px;color:#d4ffff;background:#081328da
+}
+#asfalto #descanso {margin:auto;padding:24px;border:1px solid #6e9dbd;border-radius:20px;color:white;background:#09172bf7}
+#asfalto #descanso[open] {display:grid;gap:12px}
+#asfalto #descanso::backdrop {background:#061326ab}
+#asfalto #descanso h2 {font-size:40px}
+@media(any-pointer:coarse),(max-width:760px) {
+  #asfalto #pausa {top:123px;right:3%;font-size:12px}
+  #asfalto #tramo {max-width:54%}
+}
+@media(max-height:560px) {
+  #asfalto #pausa {top:64px;right:calc(4% + 101px);font-size:12px}
+  #asfalto #tramo {top:64px;max-width:42%}
+  #asfalto #ajustes button {font-size:12px;padding:6px 2px}
+  #asfalto #ajustes {margin-top:5px}
+  #asfalto.corriendo #inclinar {position:absolute;left:0;top:44px}
+  #asfalto.corriendo #tramo {top:104px}
+}
+@media(max-height:560px) and (max-width:620px) {
+  #asfalto #pausa {top:96px;right:calc(4% + 101px)}
+  #asfalto #turbo {top:96px}
+}
+
+/* El indicador se mueve con el sensor incluso en la parrilla de salida. */
+#asfalto nav #centrar {
+  display:grid;place-items:center;gap:4px;padding:7px 10px 5px;
+  min-width:72px;font-size:11px;border-radius:12px;color:#b5ffff
+}
+#asfalto #centrar span {
+  position:relative;width:100%;height:4px;border-radius:8px;
+  background:linear-gradient(90deg,#52739b 48%,white 48% 52%,#52739b 52%)
+}
+#asfalto #centrar i {
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+  width:9px;height:9px;background:#67ffeb;box-shadow:0 0 7px #35f5ff
+}
+#asfalto #roce {
+  position:absolute;top:24%;left:50%;transform:translateX(-50%);
+  background:#240f0ee6;border:1px solid #ffab4a;padding:9px 14px;border-radius:12px;
+  color:#ffe09a;text-align:center;white-space:nowrap;pointer-events:none;
+  font:800 clamp(12px,2vw,16px) system-ui;font-variant-numeric:tabular-nums
+}
+#asfalto #roce div {margin-top:5px;height:4px;background:#ffffff31;border-radius:3px}
+#asfalto #roce i {display:block;height:100%;background:#ff983e;transform-origin:left}
+#asfalto #roce.urgente {color:white;background:#991e24e8;border-color:#ff867c}
+#asfalto #roce.urgente i {background:#fff}
+#asfalto.corriendo[data-muro="1"] .sombra {box-shadow:inset -36px 0 68px -18px #ff5f18bb}
+#asfalto.corriendo[data-muro="-1"] .sombra {box-shadow:inset 36px 0 68px -18px #ff5f18bb}
+@media(any-pointer:coarse),(max-width:760px) {
+  #asfalto nav {left:2%;right:2%;align-items:center}
+  #asfalto nav > * {font-size:clamp(10px,2.9vw,13px);padding:10px 6px}
+  #asfalto nav #inclinar {font-size:clamp(10px,3vw,13px)}
+  #asfalto nav #centrar {min-width:54px}
+  #asfalto #roce {top:max(213px,27%)}
+}
+@media(max-height:560px) {
+  #asfalto.corriendo #centrar {position:absolute;right:0;top:44px}
+  #asfalto.corriendo #turbo {top:106px}
+  #asfalto #roce {top:32%}
+  #asfalto #pausa {right:calc(4% + 92px)}
+}
+
+/* Atlas 06 · garaje y dirección opcional con cámara */
+#asfalto #garaje {
+  display:flex; align-items:center; gap:12px; pointer-events:auto;
+  padding:5px; background:#071427e8; border:1px solid #85e2ff55; border-radius:17px
+}
+#garaje div {display:grid;text-align:center;min-width:170px}
+#garaje strong {font-size:19px;color:#91f5ff;font-style:italic}
+#asfalto #garaje button {font-size:24px;padding:4px 14px}
+#asfalto #mandos {
+  margin:auto; padding:16px; width:min(390px,85vw); max-height:82dvh;
+  overflow:auto; touch-action:pan-y; background:#08172b; border:1px solid #75c4e7;
+  border-radius:20px; color:white; font-size:14px
+}
+#mandos[open] {display:grid;gap:8px}
+#mandos::backdrop {background:#061326bb}
+#mandos header {display:flex;justify-content:space-between;align-items:center;font-size:21px}
+#mandos p {margin:0;color:#c5d5e9;font-size:13px}
+#asfalto #mandos button {padding:9px;font-size:15px}
+#asfalto #hecho {background:#86f6ff;color:#081328}
+#visor {position:relative;width:min(192px,100%);margin:auto}
+#visor video {display:block;transform:scaleX(-1);width:100%;aspect-ratio:4/3;object-fit:cover}
+#visor::after {content:"";position:absolute;inset:36% 39%;border:2px solid #7dffff}
+#lectura {color:#88faff;text-align:center}
+#asfalto #senal {width:100%}
+#asfalto #visor[hidden] ~ #senal {display:none}
+#asfalto #apagar {position:absolute;bottom:32%;left:50%;transform:translateX(-50%);padding:7px;font-size:12px}
+#asfalto #ocultar {position:relative;z-index:3;min-width:36px;padding:4px;font-size:20px;color:#82f6ff}
+#asfalto.limpia #tacto, #asfalto.limpia #turbo, #asfalto.limpia.corriendo nav,
+#asfalto.optica.corriendo #inclinar, #asfalto.optica.corriendo #centrar {display:none}
+#asfalto.limpia #hud {margin-top:max(12px,env(safe-area-inset-top))}
+#asfalto.limpia #tramo {top:68px}
+#asfalto.limpia #pausa {top:68px;right:3%}
+#asfalto.limpia #apagar {bottom:5%}
+@media(max-width:440px) {
+  #asfalto #hud {gap:7px;font-size:14px}
+  #asfalto #hud meter {width:86px}
+  #asfalto #hud div {font-size:10px}
+  #asfalto #ajustes button {font-size:12px}
+}
+@media(max-height:500px) {
+  #asfalto #orbita {gap:4px}
+  #asfalto #garaje {position:absolute;left:2%;top:20%;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  #garaje div {grid-row:1;grid-column:span 2;min-width:105px}
+  #asfalto #garaje span {display:none}
+  #asfalto #garaje strong {font-size:15px}
+  #asfalto #mandos {max-height:85dvh}
+}
+#asfalto #recuperar {
+  margin:auto; padding:22px; background:#08172b; color:white; border:1px solid #75c4e7;
+  border-radius:20px; text-align:center
+}
+#recuperar[open] {display:grid;gap:12px}
+#recuperar::backdrop {background:#061326bb}
+#recuperar span {color:#88faff}
+#asfalto button #visor {display:inline-block;width:36px;vertical-align:middle;margin-right:5px}
+#asfalto button #visor::after {border-width:1px}
+#asfalto #apagar {bottom:auto;top:24%;font-size:11px}
+#asfalto.limpia #apagar {top:auto;bottom:4%}
+
+/* Atlas 15 · parrilla, taller y clasificación */
+#asfalto form {grid-template-columns:1.16fr .88fr 1fr}
+#asfalto #opciones {grid-template-columns:1fr 1fr}
+#asfalto #opciones button,#asfalto form input {padding-inline:6px;font-size:clamp(12px,1.7vw,16px)}
+#asfalto #inicio {max-height:calc(100dvh - 65px);overflow-y:auto;touch-action:pan-y;scrollbar-width:thin}
+#asfalto #inicio #aviso:empty {display:none}
+#asfalto #inicio footer {margin-top:12px}
+#asfalto #config {color:#b4cadf}
+#asfalto .atlasPanel {
+  width:min(660px,88vw);padding:clamp(12px,3vw,26px);max-height:82dvh;overflow-y:auto;
+  border-radius:20px;border:1px solid #89e8ff55;background:linear-gradient(142deg,#102945,#061126);
+  color:#e7faff;margin:auto;touch-action:pan-y
+}
+#asfalto .atlasPanel::backdrop {background:#030b1ad9}
+.atlasPanel header,.atlasPanel label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.atlasPanel header strong {font-size:clamp(17px,3vw,24px);font-style:italic}
+#asfalto .atlasPanel header button,#asfalto #otra {background:#62f5fa;color:#061327}
+#tipos,#compras {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+#compras {grid-template-columns:repeat(2,1fr)}
+#compras p {grid-column:1/-1}
+#asfalto #tipos button {
+  display:flex;flex-direction:column;text-align:left;gap:6px;color:#b9cee4;
+  font-size:13px;font-weight:500;line-height:1.4;padding:14px
+}
+#asfalto #tipos strong {color:#fff;font-size:16px}
+#asfalto #tipos button[aria-pressed=true] {border-color:#5bebff;background:#155772}
+#asfalto .atlasPanel select {color:white;background:#091628;padding:9px 16px;border:1px solid #8cebff;border-radius:10px}
+#asfalto .atlasPanel details {margin-top:12px;font-size:14px}
+#asfalto .atlasPanel summary {color:#86eaff;cursor:pointer}
+#asfalto .atlasPanel p {font-size:14px;line-height:1.55;margin:6px}
+#asfalto #garaje #mecanico {font-size:12px;padding:5px 12px;color:#ffbd76}
+#asfalto #puesto {color:#ffd697;font-size:14px;font-style:italic}
+#asfalto #fin {padding:20px;background:#061228df;border-radius:18px;border:1px solid #a6f5ff45;width:min(470px,83vw);max-height:84dvh;overflow:auto;touch-action:pan-y;box-sizing:border-box}
+#asfalto #fin h2 {font-size:clamp(26px,5vw,56px)}
+#asfalto #fin button {font-size:14px;padding:11px;margin:4px}
+#asfalto #podio {color:#a6faff;margin:12px 0}
+@media(max-height:560px){
+  #asfalto #inicio {top:55%;max-height:84dvh}
+  #asfalto #opciones button,#asfalto form input {padding:8px 4px;font-size:13px}
+  #asfalto #garaje #mecanico {font-size:11px;padding:5px}
+  #asfalto #garaje {top:23%}
+  #asfalto #tramo b {display:none}
+  #asfalto #puesto {font-size:12px}
+  #asfalto #fin p {margin:8px}
+  #asfalto #descanso {max-height:82dvh;overflow:auto;touch-action:pan-y;padding:12px;gap:6px}
+  #asfalto #descanso button {padding:8px 16px}
+  #asfalto #descanso h2 {font-size:26px}
+}
+@media(max-width:600px){
+  #tipos {grid-template-columns:1fr 1fr}
+  #asfalto #tipos button {padding:10px;font-size:12px}
+  #asfalto #tipos strong {font-size:14px}
+  #asfalto #compras button {font-size:13px;padding:10px}
+}
+#asfalto #tablero {
+  display:none;position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:50%;
+  transform:translateX(-50%) perspective(140px) rotateX(18deg);
+  padding:7px 14px;width:108px;text-align:center;border-radius:20px 20px 8px 8px;
+  background:linear-gradient(145deg,#10293e,#010818);box-shadow:0 0 0 3px #323944,0 0 0 6px #050912;
+  color:#90f9ff;font:bold 10px monospace;pointer-events:none
+}
+#asfalto.primera #tablero {display:block}
+#asfalto #tablero div {background:#13263a}
+#rpm {display:block;transform-origin:left;height:5px;background:linear-gradient(90deg,#28ffd3,#f9f56f,#ff3766)}
+#asfalto #dial {font:italic 900 24px system-ui;color:#efffff}
+@media(max-width:540px){#asfalto.primera:not(.limpia) #tablero{display:none}}
+#asfalto.retro #marcoRetro {
+  position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);top:73px;
+  width:min(300px,32vw);aspect-ratio:100/27;border-radius:4px;
+  box-shadow:0 0 0 3px #081124,0 0 0 4px #65788e,0 5px 16px #02061ba1
+}
+#asfalto #descanso {max-height:85dvh;overflow-y:auto;touch-action:pan-y}

@@ -5,7 +5,7 @@
    no user sessions to disrupt, always want latest assets.
    ============================================================ */
 
-const CACHE_NAME = 'oryxen-v9';
+const CACHE_NAME = 'oryxen-v10';
 
 const PRECACHE_URLS = [
   '/',
@@ -42,7 +42,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('oryxen-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => /^oryxen-v\d+$/.test(k) && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -54,6 +54,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (url.origin !== location.origin) return;
+
+  // The apps live in their own folders and handle their own offline copy.
+  if (/^\/[^/]+\//.test(url.pathname) && !/^\/(css|js|data|assets)\//.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
